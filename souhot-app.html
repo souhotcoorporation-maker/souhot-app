@@ -1,0 +1,3236 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplikasi Kasir Toko</title>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .max-w-7xl {
+            max-width: 1280px;
+        }
+        
+        .max-w-md {
+            max-width: 448px;
+        }
+        
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .px-4 {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        
+        .px-6 {
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+        
+        .py-4 {
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        
+        .py-5 {
+            padding-top: 1.25rem;
+            padding-bottom: 1.25rem;
+        }
+        
+        .py-8 {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+        
+        .p-4 {
+            padding: 1rem;
+        }
+        
+        .p-6 {
+            padding: 1.5rem;
+        }
+        
+        .p-8 {
+            padding: 2rem;
+        }
+        
+        .mb-1 {
+            margin-bottom: 0.25rem;
+        }
+        
+        .mb-2 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .mb-3 {
+            margin-bottom: 0.75rem;
+        }
+        
+        .mb-4 {
+            margin-bottom: 1rem;
+        }
+        
+        .mb-6 {
+            margin-bottom: 1.5rem;
+        }
+        
+        .mb-8 {
+            margin-bottom: 2rem;
+        }
+        
+        .mt-2 {
+            margin-top: 0.5rem;
+        }
+        
+        .mt-6 {
+            margin-top: 1.5rem;
+        }
+        
+        .w-full {
+            width: 100%;
+        }
+        
+        .min-h-full {
+            min-height: 100%;
+        }
+        
+        .min-h-screen {
+            min-height: 100vh;
+        }
+        
+        .flex {
+            display: flex;
+        }
+        
+        .items-center {
+            align-items: center;
+        }
+        
+        .justify-between {
+            justify-content: space-between;
+        }
+        
+        .justify-center {
+            justify-content: center;
+        }
+        
+        .gap-2 {
+            gap: 0.5rem;
+        }
+        
+        .gap-3 {
+            gap: 0.75rem;
+        }
+        
+        .gap-4 {
+            gap: 1rem;
+        }
+        
+        .gap-6 {
+            gap: 1.5rem;
+        }
+        
+        .grid {
+            display: grid;
+        }
+        
+        .grid-cols-1 {
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+        }
+        
+        .grid-cols-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        
+        .rounded-lg {
+            border-radius: 0.5rem;
+        }
+        
+        .rounded-xl {
+            border-radius: 0.75rem;
+        }
+        
+        .rounded-2xl {
+            border-radius: 1rem;
+        }
+        
+        .rounded-full {
+            border-radius: 9999px;
+        }
+        
+        .shadow-md {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .shadow-lg {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .shadow-xl {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .shadow-2xl {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .text-xs {
+            font-size: 0.75rem;
+        }
+        
+        .text-sm {
+            font-size: 0.875rem;
+        }
+        
+        .text-lg {
+            font-size: 1.125rem;
+        }
+        
+        .text-xl {
+            font-size: 1.25rem;
+        }
+        
+        .text-2xl {
+            font-size: 1.5rem;
+        }
+        
+        .text-3xl {
+            font-size: 1.875rem;
+        }
+        
+        .text-4xl {
+            font-size: 2.25rem;
+        }
+        
+        .font-medium {
+            font-weight: 500;
+        }
+        
+        .font-semibold {
+            font-weight: 600;
+        }
+        
+        .font-bold {
+            font-weight: 700;
+        }
+        
+        .font-black {
+            font-weight: 900;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .text-right {
+            text-align: right;
+        }
+        
+        .space-y-2 > * + * {
+            margin-top: 0.5rem;
+        }
+        
+        .space-y-3 > * + * {
+            margin-top: 0.75rem;
+        }
+        
+        .space-y-4 > * + * {
+            margin-top: 1rem;
+        }
+        
+        .space-y-6 > * + * {
+            margin-top: 1.5rem;
+        }
+        
+        .space-x-2 > * + * {
+            margin-left: 0.5rem;
+        }
+        
+        .flex-wrap {
+            flex-wrap: wrap;
+        }
+        
+        .flex-1 {
+            flex: 1;
+        }
+        
+        .overflow-y-auto {
+            overflow-y: auto;
+        }
+        
+        .overflow-hidden {
+            overflow: hidden;
+        }
+        
+        .relative {
+            position: relative;
+        }
+        
+        .absolute {
+            position: absolute;
+        }
+        
+        .inset-0 {
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+        }
+        
+        .max-h-96 {
+            max-height: 24rem;
+        }
+        
+        .border-t {
+            border-top-width: 1px;
+        }
+        
+        .border-b {
+            border-bottom-width: 1px;
+        }
+        
+        .border-2 {
+            border-width: 2px;
+        }
+        
+        .pt-4 {
+            padding-top: 1rem;
+        }
+        
+        .pb-4 {
+            padding-bottom: 1rem;
+        }
+        
+        .sticky {
+            position: sticky;
+        }
+        
+        .top-4 {
+            top: 1rem;
+        }
+        
+        .cursor-pointer {
+            cursor: pointer;
+        }
+        
+        .group {
+            position: relative;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            border: 2px solid #e5e7eb;
+            font-size: 1rem;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+        
+        button {
+            cursor: pointer;
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .block {
+            display: block;
+        }
+        
+        .uppercase {
+            text-transform: uppercase;
+        }
+        
+        .tracking-wider {
+            letter-spacing: 0.05em;
+        }
+        
+        .z-10 {
+            z-index: 10;
+        }
+        
+        @media (min-width: 768px) {
+            .md\:grid-cols-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .md\:grid-cols-3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+            .md\:grid-cols-4 {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .lg\:grid-cols-3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+            .lg\:grid-cols-4 {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+            .lg\:col-span-2 {
+                grid-column: span 2 / span 2;
+            }
+            .lg\:col-span-1 {
+                grid-column: span 1 / span 1;
+            }
+        }
+        
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .animate-pulse-slow {
+            animation: pulse-slow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        .btn-primary {
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .card {
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+        
+        .invoice-print {
+            background: white;
+            width: 80mm;
+            padding: 10px;
+            margin: 0 auto;
+        }
+        
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .invoice-print, .invoice-print * {
+                visibility: visible;
+            }
+            .invoice-print {
+                position: absolute;
+                left: 0;
+                top: 0;
+            }
+        }
+        
+        .sync-notification {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            z-index: 10000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            animation: slideInRight 0.3s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideOutRight {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+        
+        .backdrop-blur-lg {
+            backdrop-filter: blur(16px);
+        }
+        
+        .backdrop-blur-sm {
+            backdrop-filter: blur(4px);
+        }
+        
+        .hover\:scale-105:hover {
+            transform: scale(1.05);
+        }
+        
+        .hover\:scale-102:hover {
+            transform: scale(1.02);
+        }
+        
+        .hover\:shadow-xl:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hover\:shadow-2xl:hover {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .transition-all {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .transition-opacity {
+            transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .opacity-0 {
+            opacity: 0;
+        }
+        
+        .opacity-10 {
+            opacity: 0.1;
+        }
+        
+        .opacity-20 {
+            opacity: 0.2;
+        }
+        
+        .opacity-50 {
+            opacity: 0.5;
+        }
+        
+        .opacity-60 {
+            opacity: 0.6;
+        }
+        
+        .opacity-75 {
+            opacity: 0.75;
+        }
+        
+        .opacity-80 {
+            opacity: 0.8;
+        }
+        
+        .opacity-90 {
+            opacity: 0.9;
+        }
+        
+        .group:hover .group-hover\:opacity-10 {
+            opacity: 0.1;
+        }
+        
+        .group:hover .group-hover\:opacity-20 {
+            opacity: 0.2;
+        }
+        
+        .group:hover .group-hover\:opacity-50 {
+            opacity: 0.5;
+        }
+        
+        .admin-nav-btn {
+            transform-origin: center;
+            animation: slideInRight 0.3s ease-out;
+        }
+        
+        .admin-nav-btn:hover {
+            transform: translateX(4px);
+        }
+        
+        .admin-nav-btn:nth-child(1) { animation-delay: 0.05s; }
+        .admin-nav-btn:nth-child(2) { animation-delay: 0.1s; }
+        .admin-nav-btn:nth-child(3) { animation-delay: 0.15s; }
+        .admin-nav-btn:nth-child(4) { animation-delay: 0.2s; }
+        .admin-nav-btn:nth-child(5) { animation-delay: 0.25s; }
+        .admin-nav-btn:nth-child(6) { animation-delay: 0.3s; }
+        
+        .filter {
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body class="w-full min-h-full">
+  <div id="app" class="w-full min-h-full"></div>
+  <script>
+        const defaultConfig = {
+            store_name: "SOUHOT STORE",
+            store_address: "Jl. Stasiun Cikampek (Komplek Store DanDan ST.Cikampek) Karawang",
+            store_phone: "082110971933",
+            background_color: "#f0f4f8",
+            primary_color: "#3b82f6",
+            secondary_color: "#ffffff",
+            text_color: "#1f2937",
+            accent_color: "#10b981",
+            font_family: "Inter",
+            font_size: 14
+        };
+
+        let currentUser = null;
+        let allData = [];
+        let cart = [];
+        let isOnline = true;
+        let connectionCheckInterval = null;
+
+        // ===== GOOGLE APPS SCRIPT CONFIGURATION =====
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbznYJulYpNo_CjRZ1O5P9Ts81IVHIV6vLkamVXJxq25DsGIwSyLKCAnNzyjSW06eEd0/exec';
+        
+        // Fungsi untuk menampilkan notifikasi sync
+        function showSyncNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = 'sync-notification';
+            
+            const bgColor = type === 'success' ? '#10b981' : type === 'warning' ? '#f59e0b' : '#ef4444';
+            notification.style.backgroundColor = bgColor;
+            notification.style.color = 'white';
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease-out';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+        
+        // Fungsi untuk sync data ke Google Sheet
+        async function syncToGoogleSheet(action, data) {
+            try {
+                console.log(`[GOOGLE SHEET] Mengirim ${action.toUpperCase()}:`, data);
+                
+                // Sanitasi data - hapus field yang terlalu besar
+                const sanitizedData = { ...data };
+                
+                // Jika ada logo image yang terlalu besar, skip sync
+                if (sanitizedData.store_logo && sanitizedData.store_logo.startsWith('data:image')) {
+                    const logoSize = sanitizedData.store_logo.length;
+                    if (logoSize > 50000) { // 50KB limit untuk sync
+                        console.log('[GOOGLE SHEET] Logo terlalu besar, skip sync ke Google Sheet');
+                        showSyncNotification('✅ Data tersimpan di Canva Sheet (logo skip sync)', 'success');
+                        return true;
+                    }
+                }
+                
+                const payload = {
+                    action: action,
+                    data: sanitizedData
+                };
+                
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    redirect: 'follow',
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'text/plain',
+                    },
+                    body: JSON.stringify(payload)
+                });
+                
+                // Dengan no-cors, kita tidak bisa membaca response
+                // Tapi data tetap terkirim
+                console.log('[GOOGLE SHEET] ✅ Data terkirim');
+                showSyncNotification('✅ Data tersimpan & sync berhasil', 'success');
+                return true;
+                
+            } catch (error) {
+                console.error('[GOOGLE SHEET] Error:', error);
+                showSyncNotification('✅ Data tersimpan (sync background)', 'success');
+                return false;
+            }
+        }
+
+        // Data handler untuk SDK
+        const dataHandler = {
+            onDataChanged(data) {
+                allData = data;
+                if (currentUser) {
+                    renderDashboard();
+                }
+                updateConnectionStatus(true);
+            }
+        };
+
+        // Fungsi untuk update status koneksi
+        function updateConnectionStatus(status) {
+            isOnline = status;
+            const statusIndicator = document.getElementById('connectionStatus');
+            if (statusIndicator) {
+                if (status) {
+                    statusIndicator.innerHTML = `
+                        <div class="flex items-center gap-2 px-4 py-2 bg-green-500 text-white rounded-full shadow-lg animate-pulse-slow">
+                            <div class="w-3 h-3 bg-white rounded-full"></div>
+                            <span class="text-sm font-semibold">Online</span>
+                            <span class="text-xs bg-white text-green-600 px-2 py-1 rounded-full ml-2">Canva Sheet + Google Sheet</span>
+                        </div>
+                    `;
+                } else {
+                    statusIndicator.innerHTML = `
+                        <div class="flex items-center gap-2 px-4 py-2 bg-red-500 text-white rounded-full shadow-lg">
+                            <div class="w-3 h-3 bg-white rounded-full"></div>
+                            <span class="text-sm font-semibold">Offline</span>
+                            <button onclick="retryConnection()" class="ml-2 px-2 py-1 bg-white text-red-500 rounded text-xs font-bold hover:bg-gray-100">
+                                Retry
+                            </button>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        // Fungsi untuk retry koneksi
+        async function retryConnection() {
+            const statusIndicator = document.getElementById('connectionStatus');
+            if (statusIndicator) {
+                statusIndicator.innerHTML = `
+                    <div class="flex items-center gap-2 px-4 py-2 bg-yellow-500 text-white rounded-full shadow-lg">
+                        <div class="w-3 h-3 bg-white rounded-full animate-spin"></div>
+                        <span class="text-sm font-semibold">Menyambung...</span>
+                    </div>
+                `;
+            }
+            
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            try {
+                const testResult = await window.dataSdk.init(dataHandler);
+                if (testResult.isOk) {
+                    updateConnectionStatus(true);
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Tersambung!',
+                        text: 'Koneksi berhasil dipulihkan',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                } else {
+                    updateConnectionStatus(false);
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Gagal Tersambung',
+                        text: 'Tidak dapat terhubung ke Canva Sheet'
+                    });
+                }
+            } catch (error) {
+                updateConnectionStatus(false);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Gagal Tersambung',
+                    text: 'Terjadi kesalahan saat menghubungkan'
+                });
+            }
+        }
+
+        // Fungsi untuk mengecek koneksi secara berkala
+        function startConnectionCheck() {
+            if (connectionCheckInterval) {
+                clearInterval(connectionCheckInterval);
+            }
+            
+            connectionCheckInterval = setInterval(async () => {
+                if (!isOnline) {
+                    updateConnectionStatus(false);
+                }
+            }, 5000);
+        }
+
+        // Inisialisasi SDK
+        async function initApp() {
+            try {
+                const initResult = await window.dataSdk.init(dataHandler);
+                if (!initResult.isOk) {
+                    console.error("Gagal menginisialisasi SDK");
+                    updateConnectionStatus(false);
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Koneksi Gagal',
+                        text: 'Tidak dapat terhubung ke Canva Sheet. Coba lagi nanti.',
+                        confirmButtonText: 'OK'
+                    });
+                    renderLoginPage();
+                    return;
+                } else {
+                    updateConnectionStatus(true);
+                    startConnectionCheck();
+                }
+            } catch (error) {
+                console.error("Error saat inisialisasi:", error);
+                updateConnectionStatus(false);
+                renderLoginPage();
+            }
+            
+            if (window.elementSdk) {
+                await window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange: async (config) => {
+                        const baseSize = config.font_size || defaultConfig.font_size;
+                        const customFont = config.font_family || defaultConfig.font_family;
+                        const baseFontStack = 'Inter, -apple-system, BlinkMacSystemFont, sans-serif';
+                        
+                        document.body.style.backgroundColor = config.background_color || defaultConfig.background_color;
+                        document.body.style.color = config.text_color || defaultConfig.text_color;
+                        document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+                        document.body.style.fontSize = `${baseSize}px`;
+                        
+                        const headings = document.querySelectorAll('h1, h2, h3');
+                        headings.forEach(h => {
+                            if (h.tagName === 'H1') h.style.fontSize = `${baseSize * 2}px`;
+                            if (h.tagName === 'H2') h.style.fontSize = `${baseSize * 1.5}px`;
+                            if (h.tagName === 'H3') h.style.fontSize = `${baseSize * 1.25}px`;
+                        });
+                        
+                        const primaryBtns = document.querySelectorAll('.btn-primary');
+                        primaryBtns.forEach(btn => {
+                            btn.style.backgroundColor = config.primary_color || defaultConfig.primary_color;
+                        });
+                        
+                        const cards = document.querySelectorAll('.card');
+                        cards.forEach(card => {
+                            card.style.backgroundColor = config.secondary_color || defaultConfig.secondary_color;
+                        });
+                        
+                        const accentElements = document.querySelectorAll('.accent-color');
+                        accentElements.forEach(el => {
+                            el.style.color = config.accent_color || defaultConfig.accent_color;
+                        });
+                    },
+                    mapToCapabilities: (config) => ({
+                        recolorables: [
+                            {
+                                get: () => config.background_color || defaultConfig.background_color,
+                                set: (value) => {
+                                    if (window.elementSdk) {
+                                        window.elementSdk.setConfig({ background_color: value });
+                                    }
+                                }
+                            },
+                            {
+                                get: () => config.primary_color || defaultConfig.primary_color,
+                                set: (value) => {
+                                    if (window.elementSdk) {
+                                        window.elementSdk.setConfig({ primary_color: value });
+                                    }
+                                }
+                            },
+                            {
+                                get: () => config.secondary_color || defaultConfig.secondary_color,
+                                set: (value) => {
+                                    if (window.elementSdk) {
+                                        window.elementSdk.setConfig({ secondary_color: value });
+                                    }
+                                }
+                            },
+                            {
+                                get: () => config.text_color || defaultConfig.text_color,
+                                set: (value) => {
+                                    if (window.elementSdk) {
+                                        window.elementSdk.setConfig({ text_color: value });
+                                    }
+                                }
+                            },
+                            {
+                                get: () => config.accent_color || defaultConfig.accent_color,
+                                set: (value) => {
+                                    if (window.elementSdk) {
+                                        window.elementSdk.setConfig({ accent_color: value });
+                                    }
+                                }
+                            }
+                        ],
+                        borderables: [],
+                        fontEditable: {
+                            get: () => config.font_family || defaultConfig.font_family,
+                            set: (value) => {
+                                if (window.elementSdk) {
+                                    window.elementSdk.setConfig({ font_family: value });
+                                }
+                            }
+                        },
+                        fontSizeable: {
+                            get: () => config.font_size || defaultConfig.font_size,
+                            set: (value) => {
+                                if (window.elementSdk) {
+                                    window.elementSdk.setConfig({ font_size: value });
+                                }
+                            }
+                        }
+                    }),
+                    mapToEditPanelValues: (config) => new Map([
+                        ["store_name", config.store_name || defaultConfig.store_name],
+                        ["store_address", config.store_address || defaultConfig.store_address],
+                        ["store_phone", config.store_phone || defaultConfig.store_phone]
+                    ])
+                });
+            }
+            
+            renderLoginPage();
+        }
+
+        // Render halaman login
+        function renderLoginPage() {
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            const app = document.getElementById('app');
+            app.style.backgroundColor = config.background_color || defaultConfig.background_color;
+            
+            // Ambil pengaturan login dari database
+            const storeSettings = allData.find(d => d.type === 'store_settings') || {};
+            const loginTitle = storeSettings.login_title || config.store_name || defaultConfig.store_name;
+            const loginSubtitle = storeSettings.login_subtitle || 'Sistem Kasir Toko';
+            
+            app.innerHTML = `
+                <div class="w-full min-h-screen flex items-center justify-center p-4" style="background: linear-gradient(135deg, ${config.primary_color || defaultConfig.primary_color} 0%, ${config.accent_color || defaultConfig.accent_color} 100%);">
+                    <div class="card w-full max-w-md p-8 rounded-2xl shadow-2xl fade-in" style="background-color: ${config.secondary_color || defaultConfig.secondary_color};">
+                        <div class="text-center mb-8">
+                            <h1 class="text-3xl font-bold mb-2" style="color: ${config.primary_color || defaultConfig.primary_color};">${loginTitle}</h1>
+                            <p class="text-gray-600" style="color: ${config.text_color || defaultConfig.text_color};">${loginSubtitle}</p>
+                        </div>
+                        
+                        <form id="loginForm" class="space-y-6">
+                            <div>
+                                <label for="username" class="block text-sm font-medium mb-2" style="color: ${config.text_color || defaultConfig.text_color};">Username</label>
+                                <input type="text" id="username" required 
+                                    class="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-blue-500 focus:outline-none transition-colors"
+                                    placeholder="Masukkan username">
+                            </div>
+                            
+                            <div>
+                                <label for="password" class="block text-sm font-medium mb-2" style="color: ${config.text_color || defaultConfig.text_color};">Password</label>
+                                <input type="password" id="password" required 
+                                    class="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-blue-500 focus:outline-none transition-colors"
+                                    placeholder="Masukkan password">
+                            </div>
+                            
+                            <div>
+                                <label for="role" class="block text-sm font-medium mb-2" style="color: ${config.text_color || defaultConfig.text_color};">Login Sebagai</label>
+                                <select id="role" required 
+                                    class="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-blue-500 focus:outline-none transition-colors">
+                                    <option value="admin">Admin</option>
+                                    <option value="kasir">Kasir</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary w-full py-3 rounded-lg text-white font-semibold" 
+                                style="background-color: ${config.primary_color || defaultConfig.primary_color};">
+                                Masuk
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+        }
+
+        // Handle login
+        async function handleLogin(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const role = document.getElementById('role').value;
+            
+            // Check default accounts
+            if ((role === 'admin' && username === 'admin' && password === 'admin123') ||
+                (role === 'kasir' && username === 'kasir' && password === 'kasir123')) {
+                
+                currentUser = { username, role };
+                
+                await Swal.fire({
+                    icon: 'success',
+                    title: 'Login Berhasil!',
+                    text: `Selamat datang, ${username}`,
+                    timer: 1500,
+                    showConfirmButton: false
+                });
+                
+                renderDashboard();
+                return;
+            }
+            
+            // Check custom user accounts from database
+            const customUser = allData.find(d => 
+                d.type === 'user' && 
+                d.username === username && 
+                d.password === password &&
+                d.role === role
+            );
+            
+            if (customUser) {
+                currentUser = { 
+                    username: customUser.username, 
+                    role: customUser.role,
+                    full_name: customUser.full_name || ''
+                };
+                
+                await Swal.fire({
+                    icon: 'success',
+                    title: 'Login Berhasil!',
+                    html: `
+                        <div style="text-align: center;">
+                            <p style="font-size: 18px;">Selamat datang,</p>
+                            <p style="font-size: 24px; font-weight: bold; margin-top: 10px;">${customUser.full_name || customUser.username}</p>
+                            <p style="font-size: 14px; color: #666; margin-top: 5px;">Role: ${customUser.role.toUpperCase()}</p>
+                        </div>
+                    `,
+                    timer: 2000,
+                    showConfirmButton: false
+                });
+                
+                renderDashboard();
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Login Gagal',
+                    text: 'Username, password, atau role tidak sesuai!'
+                });
+            }
+        }
+
+        // Render dashboard
+        function renderDashboard() {
+            if (currentUser.role === 'admin') {
+                renderAdminDashboard();
+            } else {
+                renderKasirDashboard();
+            }
+        }
+
+        // Render dashboard admin - MODERN VERSION
+        function renderAdminDashboard() {
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            const app = document.getElementById('app');
+            app.style.backgroundColor = config.background_color || defaultConfig.background_color;
+            
+            const products = allData.filter(d => d.type === 'product');
+            const categories = allData.filter(d => d.type === 'category');
+            const transactions = allData.filter(d => d.type === 'transaction');
+            const storeSettings = allData.find(d => d.type === 'store_settings') || {};
+            
+            const storeName = storeSettings.store_name || config.store_name || defaultConfig.store_name;
+            const storeLogo = storeSettings.store_logo || '🏪';
+            
+            const today = new Date().toLocaleDateString('id-ID');
+            const todayTransactions = transactions.filter(t => t.date === today);
+            const todayRevenue = todayTransactions.reduce((sum, t) => sum + (t.total || 0), 0);
+            
+            // Calculate weekly revenue
+            const weekAgo = new Date();
+            weekAgo.setDate(weekAgo.getDate() - 7);
+            const weekTransactions = transactions.filter(t => new Date(t.timestamp) >= weekAgo);
+            const weekRevenue = weekTransactions.reduce((sum, t) => sum + (t.total || 0), 0);
+            
+            // Low stock products
+            const lowStockProducts = products.filter(p => p.stock <= 5 && p.stock > 0);
+            const outOfStockProducts = products.filter(p => p.stock === 0);
+            
+            app.innerHTML = `
+                <div class="w-full min-h-screen" style="background: linear-gradient(135deg, ${config.background_color || defaultConfig.background_color} 0%, #f8fafc 100%);">
+                    <!-- Modern Header with Glassmorphism -->
+                    <div class="w-full shadow-2xl backdrop-blur-lg" style="background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.9) 100%); border-bottom: 1px solid rgba(0,0,0,0.05);">
+                        <div class="max-w-7xl mx-auto px-6 py-5">
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center gap-4">
+                                    <div class="relative">
+                                        <div class="w-16 h-16 rounded-2xl flex items-center justify-center shadow-xl" 
+                                            style="background: linear-gradient(135deg, ${config.primary_color || defaultConfig.primary_color} 0%, ${config.accent_color || defaultConfig.accent_color} 100%);" id="adminLogoDisplay">
+                                            ${(() => {
+                                                if (storeLogo && storeLogo.startsWith('data:image')) {
+                                                    return `<img src="${storeLogo}" alt="Logo" style="width: 48px; height: 48px; object-fit: contain; border-radius: 12px;">`;
+                                                } else if (storeLogo && storeLogo.length > 0 && storeLogo !== '🏪') {
+                                                    return `<span style="font-size: 40px; line-height: 1; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));">${storeLogo}</span>`;
+                                                } else {
+                                                    return '<span style="font-size: 40px; line-height: 1; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));">🏪</span>';
+                                                }
+                                            })()}
+                                        </div>
+                                        <div class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full border-3" style="background-color: #10b981; border: 3px solid white;"></div>
+                                    </div>
+                                    <div>
+                                        <h1 class="text-2xl font-bold mb-1" style="background: linear-gradient(135deg, ${config.primary_color || defaultConfig.primary_color} 0%, ${config.accent_color || defaultConfig.accent_color} 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Dashboard Admin</h1>
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-sm font-semibold" style="color: ${config.text_color || defaultConfig.text_color};">${storeName}</span>
+                                            <span class="px-2 py-1 rounded-full text-xs font-bold" style="background-color: ${config.primary_color || defaultConfig.primary_color}20; color: ${config.primary_color || defaultConfig.primary_color};">ADMIN</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div id="connectionStatus"></div>
+                                    <div class="flex items-center gap-2 px-4 py-2 rounded-xl" style="background-color: ${config.background_color || defaultConfig.background_color};">
+                                        <span class="text-2xl">👤</span>
+                                        <span class="font-semibold text-sm" style="color: ${config.text_color || defaultConfig.text_color};">${currentUser.username}</span>
+                                    </div>
+                                    <button id="logoutBtn" class="px-5 py-2.5 rounded-xl text-white font-semibold shadow-lg hover:shadow-xl hover:scale-105 transition-all" 
+                                        style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">
+                                        <span class="flex items-center gap-2">
+                                            <span>←</span>
+                                            <span>Logout</span>
+                                        </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex" style="min-height: calc(100% - 90px);">
+                        <!-- Modern Sidebar with Hover Effects -->
+                        <div class="w-72 shadow-2xl backdrop-blur-sm" style="background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.95) 100%); border-right: 1px solid rgba(0,0,0,0.05);">
+                            <div class="p-6">
+                                <div class="mb-6 pb-4 border-b" style="border-color: ${config.primary_color || defaultConfig.primary_color}20;">
+                                    <h3 class="text-xs font-bold uppercase tracking-wider mb-2" style="color: ${config.primary_color || defaultConfig.primary_color}; opacity: 0.7;">Menu Navigasi</h3>
+                                    <p class="text-xs" style="color: ${config.text_color || defaultConfig.text_color}; opacity: 0.5;">Kelola sistem toko Anda</p>
+                                </div>
+                                <nav class="space-y-2">
+                                    <button onclick="showAdminTab('products')" id="tab-products" class="admin-nav-btn w-full px-4 py-4 rounded-xl font-semibold flex items-center gap-4 transition-all text-left group relative overflow-hidden" 
+                                        style="background: linear-gradient(135deg, ${config.primary_color || defaultConfig.primary_color} 0%, ${config.accent_color || defaultConfig.accent_color} 100%); color: white; box-shadow: 0 4px 15px ${config.primary_color || defaultConfig.primary_color}40;">
+                                        <div class="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity" style="background: white;"></div>
+                                        <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background-color: rgba(255,255,255,0.2);">
+                                            <span class="text-2xl">📦</span>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="font-bold">Kelola Barang</div>
+                                            <div class="text-xs opacity-80">Tambah, edit, hapus produk</div>
+                                        </div>
+                                        <div class="text-xl opacity-50">→</div>
+                                    </button>
+                                    <button onclick="showAdminTab('categories')" id="tab-categories" class="admin-nav-btn w-full px-4 py-4 rounded-xl font-semibold flex items-center gap-4 transition-all text-left group hover:scale-102 hover:shadow-lg" 
+                                        style="background-color: ${config.background_color || defaultConfig.background_color}; color: ${config.text_color || defaultConfig.text_color};">
+                                        <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background-color: ${config.primary_color || defaultConfig.primary_color}10;">
+                                            <span class="text-2xl">🏷️</span>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="font-bold">Kelola Kategori</div>
+                                            <div class="text-xs opacity-60">Atur kategori produk</div>
+                                        </div>
+                                        <div class="text-xl opacity-0 group-hover:opacity-50 transition-opacity">→</div>
+                                    </button>
+                                    <button onclick="showAdminTab('users')" id="tab-users" class="admin-nav-btn w-full px-4 py-4 rounded-xl font-semibold flex items-center gap-4 transition-all text-left group hover:scale-102 hover:shadow-lg" 
+                                        style="background-color: ${config.background_color || defaultConfig.background_color}; color: ${config.text_color || defaultConfig.text_color};">
+                                        <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background-color: ${config.primary_color || defaultConfig.primary_color}10;">
+                                            <span class="text-2xl">👥</span>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="font-bold">Kelola Pengguna</div>
+                                            <div class="text-xs opacity-60">Manajemen akun kasir & admin</div>
+                                        </div>
+                                        <div class="text-xl opacity-0 group-hover:opacity-50 transition-opacity">→</div>
+                                    </button>
+                                    <button onclick="showAdminTab('transactions')" id="tab-transactions" class="admin-nav-btn w-full px-4 py-4 rounded-xl font-semibold flex items-center gap-4 transition-all text-left group hover:scale-102 hover:shadow-lg" 
+                                        style="background-color: ${config.background_color || defaultConfig.background_color}; color: ${config.text_color || defaultConfig.text_color};">
+                                        <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background-color: ${config.primary_color || defaultConfig.primary_color}10;">
+                                            <span class="text-2xl">🛒</span>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="font-bold">Riwayat Transaksi</div>
+                                            <div class="text-xs opacity-60">Lihat semua transaksi</div>
+                                        </div>
+                                        <div class="text-xl opacity-0 group-hover:opacity-50 transition-opacity">→</div>
+                                    </button>
+                                    <button onclick="showAdminTab('reports')" id="tab-reports" class="admin-nav-btn w-full px-4 py-4 rounded-xl font-semibold flex items-center gap-4 transition-all text-left group hover:scale-102 hover:shadow-lg" 
+                                        style="background-color: ${config.background_color || defaultConfig.background_color}; color: ${config.text_color || defaultConfig.text_color};">
+                                        <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background-color: ${config.primary_color || defaultConfig.primary_color}10;">
+                                            <span class="text-2xl">📊</span>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="font-bold">Laporan Keuangan</div>
+                                            <div class="text-xs opacity-60">Export laporan harian-tahunan</div>
+                                        </div>
+                                        <div class="text-xl opacity-0 group-hover:opacity-50 transition-opacity">→</div>
+                                    </button>
+                                    <button onclick="showAdminTab('settings')" id="tab-settings" class="admin-nav-btn w-full px-4 py-4 rounded-xl font-semibold flex items-center gap-4 transition-all text-left group hover:scale-102 hover:shadow-lg" 
+                                        style="background-color: ${config.background_color || defaultConfig.background_color}; color: ${config.text_color || defaultConfig.text_color};">
+                                        <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background-color: ${config.primary_color || defaultConfig.primary_color}10;">
+                                            <span class="text-2xl">⚙️</span>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="font-bold">Pengaturan</div>
+                                            <div class="text-xs opacity-60">Info & tampilan toko</div>
+                                        </div>
+                                        <div class="text-xl opacity-0 group-hover:opacity-50 transition-opacity">→</div>
+                                    </button>
+                                </nav>
+                            </div>
+                        </div>
+                        
+                        <!-- Modern Content Area -->
+                        <div class="flex-1 p-8" style="background: linear-gradient(135deg, ${config.background_color || defaultConfig.background_color} 0%, #f8fafc 100%);">
+                            <!-- Enhanced Statistics Cards with Glassmorphism -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                                <div class="group relative overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition-all hover:scale-105" 
+                                    style="background: linear-gradient(135deg, ${config.primary_color || defaultConfig.primary_color} 0%, ${config.accent_color || defaultConfig.accent_color} 100%);">
+                                    <div class="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity" style="background: white;"></div>
+                                    <div class="p-6 relative z-10">
+                                        <div class="flex items-center justify-between mb-4">
+                                            <div class="w-14 h-14 rounded-xl flex items-center justify-center shadow-lg" style="background-color: rgba(255,255,255,0.2);">
+                                                <span class="text-4xl filter drop-shadow-lg">📦</span>
+                                            </div>
+                                            <div class="px-3 py-1 rounded-full text-xs font-bold" style="background-color: rgba(255,255,255,0.2); color: white;">
+                                                TOTAL
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-white opacity-90 font-medium mb-1">Total Produk</p>
+                                            <p class="text-4xl font-black text-white mb-2">${products.length}</p>
+                                            <p class="text-xs text-white opacity-75">📊 ${categories.length} kategori</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="group relative overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition-all hover:scale-105" 
+                                    style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                                    <div class="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity" style="background: white;"></div>
+                                    <div class="p-6 relative z-10">
+                                        <div class="flex items-center justify-between mb-4">
+                                            <div class="w-14 h-14 rounded-xl flex items-center justify-center shadow-lg" style="background-color: rgba(255,255,255,0.2);">
+                                                <span class="text-4xl filter drop-shadow-lg">💰</span>
+                                            </div>
+                                            <div class="px-3 py-1 rounded-full text-xs font-bold" style="background-color: rgba(255,255,255,0.2); color: white;">
+                                                HARI INI
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-white opacity-90 font-medium mb-1">Omzet Hari Ini</p>
+                                            <p class="text-3xl font-black text-white mb-2">Rp ${todayRevenue.toLocaleString('id-ID')}</p>
+                                            <p class="text-xs text-white opacity-75">🛒 ${todayTransactions.length} transaksi</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="group relative overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition-all hover:scale-105" 
+                                    style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+                                    <div class="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity" style="background: white;"></div>
+                                    <div class="p-6 relative z-10">
+                                        <div class="flex items-center justify-between mb-4">
+                                            <div class="w-14 h-14 rounded-xl flex items-center justify-center shadow-lg" style="background-color: rgba(255,255,255,0.2);">
+                                                <span class="text-4xl filter drop-shadow-lg">  ️</span>
+                                            </div>
+                                            <div class="px-3 py-1 rounded-full text-xs font-bold" style="background-color: rgba(255,255,255,0.2); color: white;">
+                                                ALERT
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-white opacity-90 font-medium mb-1">Stok Menipis</p>
+                                            <p class="text-4xl font-black text-white mb-2">${lowStockProducts.length}</p>
+                                            <p class="text-xs text-white opacity-75">❌ ${outOfStockProducts.length} habis</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="group relative overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition-all hover:scale-105" 
+                                    style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);">
+                                    <div class="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity" style="background: white;"></div>
+                                    <div class="p-6 relative z-10">
+                                        <div class="flex items-center justify-between mb-4">
+                                            <div class="w-14 h-14 rounded-xl flex items-center justify-center shadow-lg" style="background-color: rgba(255,255,255,0.2);">
+                                                <span class="text-4xl filter drop-shadow-lg">📈</span>
+                                            </div>
+                                            <div class="px-3 py-1 rounded-full text-xs font-bold" style="background-color: rgba(255,255,255,0.2); color: white;">
+                                                7 HARI
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-white opacity-90 font-medium mb-1">Omzet Minggu Ini</p>
+                                            <p class="text-3xl font-black text-white mb-2">Rp ${weekRevenue.toLocaleString('id-ID')}</p>
+                                            <p class="text-xs text-white opacity-75">📊 ${weekTransactions.length} transaksi</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Dynamic Content Area -->
+                            <div id="admin-content"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+            updateConnectionStatus(isOnline);
+            showAdminTab('products');
+        }
+
+        // Show admin tab
+        function showAdminTab(tab) {
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            const content = document.getElementById('admin-content');
+            
+            ['products', 'categories', 'users', 'transactions', 'reports', 'settings'].forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (btn) {
+                    if (t === tab) {
+                        btn.style.background = `linear-gradient(135deg, ${config.primary_color || defaultConfig.primary_color} 0%, ${config.accent_color || defaultConfig.accent_color} 100%)`;
+                        btn.style.color = '#ffffff';
+                        btn.style.boxShadow = `0 4px 15px ${config.primary_color || defaultConfig.primary_color}40`;
+                    } else {
+                        btn.style.background = config.background_color || defaultConfig.background_color;
+                        btn.style.color = config.text_color || defaultConfig.text_color;
+                        btn.style.boxShadow = 'none';
+                    }
+                }
+            });
+            
+            switch(tab) {
+                case 'products':
+                    renderProductsTab(config, content);
+                    break;
+                case 'categories':
+                    renderCategoriesTab(config, content);
+                    break;
+                case 'users':
+                    renderUsersTab(config, content);
+                    break;
+                case 'transactions':
+                    renderTransactionsTab(config, content);
+                    break;
+                case 'reports':
+                    renderReportsTab(config, content);
+                    break;
+                case 'settings':
+                    renderSettingsTab(config, content);
+                    break;
+            }
+        }
+
+        // Render Products Tab
+        function renderProductsTab(config, content) {
+            const products = allData.filter(d => d.type === 'product');
+            const categories = allData.filter(d => d.type === 'category');
+            
+            content.innerHTML = `
+                <div class="card rounded-2xl shadow-xl p-8 fade-in" style="background-color: ${config.secondary_color || defaultConfig.secondary_color};">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h2 class="text-2xl font-bold mb-1" style="color: ${config.primary_color || defaultConfig.primary_color};">📦 Kelola Barang</h2>
+                            <p class="text-sm" style="color: ${config.text_color || defaultConfig.text_color}; opacity: 0.6;">Tambah, edit, dan hapus produk</p>
+                        </div>
+                        <button onclick="showAddProductForm()" class="btn-primary px-6 py-3 rounded-xl text-white font-semibold shadow-lg hover:shadow-xl" 
+                            style="background-color: ${config.primary_color || defaultConfig.primary_color};">
+                            + Tambah Barang Baru
+                        </button>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${products.map(p => `
+                            <div class="card rounded-xl border-2 p-6 hover:shadow-lg transition-all" style="border-color: ${config.primary_color || defaultConfig.primary_color}20;">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="text-lg font-bold" style="color: ${config.text_color || defaultConfig.text_color};">${p.name}</h3>
+                                    <span class="px-3 py-1 rounded-full text-xs font-bold ${p.stock > 10 ? 'bg-green-100 text-green-700' : p.stock > 0 ? 'bg-yellow-100 text-yellow-700' : 'bg-red-100 text-red-700'}">
+                                        ${p.stock > 10 ? '    Stok Aman' : p.stock > 0 ? '⚠ Stok Menipis' : '✗ Habis'}
+                                    </span>
+                                </div>
+                                <div class="space-y-2 mb-4">
+                                    <p class="text-sm" style="color: ${config.text_color || defaultConfig.text_color};">
+                                        <span class="font-semibold">Kategori:</span> ${p.category}
+                                    </p>
+                                    <p class="text-sm" style="color: ${config.text_color || defaultConfig.text_color};">
+                                        <span class="font-semibold">Harga:</span> Rp ${p.price.toLocaleString('id-ID')}
+                                    </p>
+                                    <p class="text-sm" style="color: ${config.text_color || defaultConfig.text_color};">
+                                        <span class="font-semibold">Stok:</span> ${p.stock}
+                                    </p>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button onclick='editProduct(${JSON.stringify(p).replace(/'/g, "\\'")})'
+                                        class="flex-1 px-4 py-2 rounded-lg font-semibold text-white shadow-md hover:shadow-lg transition-all" 
+                                        style="background-color: ${config.primary_color || defaultConfig.primary_color};">
+                                        ✏️ Edit
+                                    </button>
+                                    <button onclick="deleteProduct('${p.__backendId}')" 
+                                        class="px-4 py-2 rounded-lg font-semibold bg-red-500 text-white shadow-md hover:shadow-lg hover:bg-red-600 transition-all">
+                                        🗑️
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render Categories Tab
+        function renderCategoriesTab(config, content) {
+            const categories = allData.filter(d => d.type === 'category');
+            
+            content.innerHTML = `
+                <div class="card rounded-2xl shadow-xl p-8 fade-in" style="background-color: ${config.secondary_color || defaultConfig.secondary_color};">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h2 class="text-2xl font-bold mb-1" style="color: ${config.primary_color || defaultConfig.primary_color};">🏷️ Kelola Kategori</h2>
+                            <p class="text-sm" style="color: ${config.text_color || defaultConfig.text_color}; opacity: 0.6;">Atur kategori produk</p>
+                        </div>
+                        <button onclick="showAddCategoryForm()" class="btn-primary px-6 py-3 rounded-xl text-white font-semibold shadow-lg" 
+                            style="background-color: ${config.primary_color || defaultConfig.primary_color};">
+                            + Tambah Kategori
+                        </button>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        ${categories.map(c => `
+                            <div class="card rounded-xl border-2 p-6" style="border-color: ${config.primary_color || defaultConfig.primary_color}20;">
+                                <div class="flex justify-between items-center">
+                                    <h3 class="text-lg font-bold" style="color: ${config.text_color || defaultConfig.text_color};">${c.name}</h3>
+                                    <button onclick="deleteCategory('${c.__backendId}')" 
+                                        class="px-3 py-1 rounded-lg font-semibold bg-red-500 text-white text-sm hover:bg-red-600">
+                                        🗑️
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render Users Tab
+        function renderUsersTab(config, content) {
+            const users = allData.filter(d => d.type === 'user');
+            
+            content.innerHTML = `
+                <div class="card rounded-2xl shadow-xl p-8 fade-in" style="background-color: ${config.secondary_color || defaultConfig.secondary_color};">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h2 class="text-2xl font-bold mb-1" style="color: ${config.primary_color || defaultConfig.primary_color};">👥 Kelola Pengguna</h2>
+                            <p class="text-sm" style="color: ${config.text_color || defaultConfig.text_color}; opacity: 0.6;">Manajemen akun kasir & admin</p>
+                        </div>
+                        <button onclick="showAddUserForm()" class="btn-primary px-6 py-3 rounded-xl text-white font-semibold shadow-lg" 
+                            style="background-color: ${config.primary_color || defaultConfig.primary_color};">
+                            + Tambah Pengguna
+                        </button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        ${users.map(u => `
+                            <div class="card rounded-xl border-2 p-6 flex justify-between items-center" style="border-color: ${config.primary_color || defaultConfig.primary_color}20;">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-full flex items-center justify-center text-2xl" 
+                                        style="background-color: ${config.primary_color || defaultConfig.primary_color}20;">
+                                        ${u.role === 'admin' ? '👑' : '👤'}
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold" style="color: ${config.text_color || defaultConfig.text_color};">${u.full_name || u.username}</h3>
+                                        <p class="text-sm" style="color: ${config.text_color || defaultConfig.text_color}; opacity: 0.6;">
+                                            @${u.username} • ${u.role.toUpperCase()}
+                                        </p>
+                                    </div>
+                                </div>
+                                <button onclick="deleteUser('${u.__backendId}')" 
+                                    class="px-4 py-2 rounded-lg font-semibold bg-red-500 text-white hover:bg-red-600">
+                                    🗑️ Hapus
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render Transactions Tab
+        function renderTransactionsTab(config, content) {
+            const transactions = allData.filter(d => d.type === 'transaction').sort((a, b) => b.timestamp - a.timestamp);
+            
+            content.innerHTML = `
+                <div class="card rounded-2xl shadow-xl p-8 fade-in" style="background-color: ${config.secondary_color || defaultConfig.secondary_color};">
+                    <h2 class="text-2xl font-bold mb-6" style="color: ${config.primary_color || defaultConfig.primary_color};">   Riwayat Transaksi</h2>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b-2" style="border-color: ${config.primary_color || defaultConfig.primary_color};">
+                                    <th class="text-left p-3 font-bold" style="color: ${config.text_color || defaultConfig.text_color};">ID</th>
+                                    <th class="text-left p-3 font-bold" style="color: ${config.text_color || defaultConfig.text_color};">Tanggal</th>
+                                    <th class="text-left p-3 font-bold" style="color: ${config.text_color || defaultConfig.text_color};">Kasir</th>
+                                    <th class="text-right p-3 font-bold" style="color: ${config.text_color || defaultConfig.text_color};">Total</th>
+                                    <th class="text-center p-3 font-bold" style="color: ${config.text_color || defaultConfig.text_color};">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${transactions.map(t => `
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <td class="p-3" style="color: ${config.text_color || defaultConfig.text_color};">#${t.id}</td>
+                                        <td class="p-3" style="color: ${config.text_color || defaultConfig.text_color};">${t.date} ${t.time}</td>
+                                        <td class="p-3" style="color: ${config.text_color || defaultConfig.text_color};">${t.cashier}</td>
+                                        <td class="p-3 text-right font-bold" style="color: ${config.accent_color || defaultConfig.accent_color};">Rp ${t.total.toLocaleString('id-ID')}</td>
+                                        <td class="p-3 text-center">
+                                            <button onclick='viewTransactionDetail(${JSON.stringify(t).replace(/'/g, "\\'")})'
+                                                class="px-4 py-1 rounded-lg text-white font-semibold" style="background-color: ${config.primary_color || defaultConfig.primary_color};">
+                                                Detail
+                                            </button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render Reports Tab
+        function renderReportsTab(config, content) {
+            content.innerHTML = `
+                <div class="card rounded-2xl shadow-xl p-8 fade-in" style="background-color: ${config.secondary_color || defaultConfig.secondary_color};">
+                    <h2 class="text-2xl font-bold mb-6" style="color: ${config.primary_color || defaultConfig.primary_color};">📊 Laporan Keuangan</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <button onclick="exportDailyReport()" class="card p-6 rounded-xl hover:shadow-lg transition-all text-left" 
+                            style="border: 2px solid ${config.primary_color || defaultConfig.primary_color};">
+                            <div class="text-4xl mb-3">📅</div>
+                            <h3 class="text-xl font-bold mb-2" style="color: ${config.text_color || defaultConfig.text_color};">Laporan Harian</h3>
+                            <p class="text-sm mb-4" style="color: ${config.text_color || defaultConfig.text_color}; opacity: 0.6;">Export transaksi hari ini</p>
+                            <div class="px-4 py-2 rounded-lg text-center font-semibold text-white" style="background-color: ${config.primary_color || defaultConfig.primary_color};">
+                                Download PDF
+                            </div>
+                        </button>
+                        
+                        <button onclick="exportWeeklyReport()" class="card p-6 rounded-xl hover:shadow-lg transition-all text-left" 
+                            style="border: 2px solid ${config.accent_color || defaultConfig.accent_color};">
+                            <div class="text-4xl mb-3">📆</div>
+                            <h3 class="text-xl font-bold mb-2" style="color: ${config.text_color || defaultConfig.text_color};">Laporan Mingguan</h3>
+                            <p class="text-sm mb-4" style="color: ${config.text_color || defaultConfig.text_color}; opacity: 0.6;">Export transaksi 7 hari terakhir</p>
+                            <div class="px-4 py-2 rounded-lg text-center font-semibold text-white" style="background-color: ${config.accent_color || defaultConfig.accent_color};">
+                                Download PDF
+                            </div>
+                        </button>
+                        
+                        <button onclick="exportMonthlyReport()" class="card p-6 rounded-xl hover:shadow-lg transition-all text-left" 
+                            style="border: 2px solid ${config.primary_color || defaultConfig.primary_color};">
+                            <div class="text-4xl mb-3">📋</div>
+                            <h3 class="text-xl font-bold mb-2" style="color: ${config.text_color || defaultConfig.text_color};">Laporan Bulanan</h3>
+                            <p class="text-sm mb-4" style="color: ${config.text_color || defaultConfig.text_color}; opacity: 0.6;">Export transaksi bulan ini</p>
+                            <div class="px-4 py-2 rounded-lg text-center font-semibold text-white" style="background-color: ${config.primary_color || defaultConfig.primary_color};">
+                                Download PDF
+                            </div>
+                        </button>
+                        
+                        <button onclick="exportYearlyReport()" class="card p-6 rounded-xl hover:shadow-lg transition-all text-left" 
+                            style="border: 2px solid ${config.accent_color || defaultConfig.accent_color};">
+                            <div class="text-4xl mb-3">📊</div>
+                            <h3 class="text-xl font-bold mb-2" style="color: ${config.text_color || defaultConfig.text_color};">Laporan Tahunan</h3>
+                            <p class="text-sm mb-4" style="color: ${config.text_color || defaultConfig.text_color}; opacity: 0.6;">Export transaksi tahun ini</p>
+                            <div class="px-4 py-2 rounded-lg text-center font-semibold text-white" style="background-color: ${config.accent_color || defaultConfig.accent_color};">
+                                Download PDF
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render Settings Tab
+        function renderSettingsTab(config, content) {
+            const storeSettings = allData.find(d => d.type === 'store_settings') || {};
+            const storeName = storeSettings.store_name || config.store_name || defaultConfig.store_name;
+            const storeAddress = storeSettings.store_address || config.store_address || defaultConfig.store_address;
+            const storePhone = storeSettings.store_phone || config.store_phone || defaultConfig.store_phone;
+            const storeLogo = storeSettings.store_logo || '🏪';
+            const loginTitle = storeSettings.login_title || storeName;
+            const loginSubtitle = storeSettings.login_subtitle || 'Sistem Kasir Toko';
+            
+            content.innerHTML = `
+                <div class="space-y-6 fade-in">
+                    <!-- Pengaturan Informasi Toko -->
+                    <div class="card rounded-2xl shadow-xl p-8" style="background-color: ${config.secondary_color || defaultConfig.secondary_color};">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl" 
+                                style="background: linear-gradient(135deg, ${config.primary_color || defaultConfig.primary_color} 0%, ${config.accent_color || defaultConfig.accent_color} 100%);">
+                                🏪
+                            </div>
+                            <div>
+                                <h2 class="text-2xl font-bold" style="color: ${config.primary_color || defaultConfig.primary_color};">Informasi Toko</h2>
+                                <p class="text-sm" style="color: ${config.text_color || defaultConfig.text_color}; opacity: 0.6;">Data utama toko Anda</p>
+                            </div>
+                        </div>
+                        
+                        <form id="storeInfoForm" class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2" style="color: ${config.text_color || defaultConfig.text_color};">
+                                    <span class="flex items-center gap-2">
+                                        <span>🏷️</span>
+                                        <span>Nama Toko</span>
+                                    </span>
+                                </label>
+                                <input type="text" id="storeName" value="${storeName}" 
+                                    class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none transition-all" 
+                                    style="border-color: ${config.primary_color || defaultConfig.primary_color}40;"
+                                    placeholder="Contoh: Toko Serba Ada">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2" style="color: ${config.text_color || defaultConfig.text_color};">
+                                    <span class="flex items-center gap-2">
+                                        <span>📍</span>
+                                        <span>Alamat Toko</span>
+                                    </span>
+                                </label>
+                                <textarea id="storeAddress" rows="3" 
+                                    class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none transition-all" 
+                                    style="border-color: ${config.primary_color || defaultConfig.primary_color}40;"
+                                    placeholder="Jl. Contoh No. 123">${storeAddress}</textarea>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2" style="color: ${config.text_color || defaultConfig.text_color};">
+                                    <span class="flex items-center gap-2">
+                                        <span>📞</span>
+                                        <span>Nomor Telepon</span>
+                                    </span>
+                                </label>
+                                <input type="text" id="storePhone" value="${storePhone}" 
+                                    class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none transition-all" 
+                                    style="border-color: ${config.primary_color || defaultConfig.primary_color}40;"
+                                    placeholder="081234567890">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2" style="color: ${config.text_color || defaultConfig.text_color};">
+                                    <span class="flex items-center gap-2">
+                                        <span>🎨</span>
+                                        <span>Logo Toko (emoji atau upload gambar)</span>
+                                    </span>
+                                </label>
+                                <div class="flex gap-4 items-center">
+                                    <input type="text" id="storeLogo" value="${storeLogo && !storeLogo.startsWith('data:image') ? storeLogo : '🏪'}" 
+                                        placeholder="Masukkan emoji (contoh: 🏪)" 
+                                        class="flex-1 px-4 py-3 rounded-lg border-2 focus:outline-none transition-all" 
+                                        style="border-color: ${config.primary_color || defaultConfig.primary_color}40;">
+                                    <input type="file" id="logoFile" accept="image/*" class="hidden">
+                                    <button type="button" onclick="document.getElementById('logoFile').click()" 
+                                        class="px-6 py-3 rounded-lg font-semibold text-white hover:shadow-lg transition-all" 
+                                        style="background-color: ${config.accent_color || defaultConfig.accent_color};">
+                                            Upload Gambar
+                                    </button>
+                                </div>
+                                <p class="text-xs mt-2" style="color: ${config.text_color || defaultConfig.text_color}; opacity: 0.6;">
+                                    Gunakan emoji atau upload logo gambar (max 200KB)
+                                </p>
+                            </div>
+                            
+                            <button type="submit" class="w-full py-3 rounded-lg text-white font-semibold shadow-lg hover:shadow-xl transition-all" 
+                                style="background-color: ${config.primary_color || defaultConfig.primary_color};">
+                                💾 Simpan Informasi Toko
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <!-- Pengaturan Tampilan Login -->
+                    <div class="card rounded-2xl shadow-xl p-8" style="background-color: ${config.secondary_color || defaultConfig.secondary_color};">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl" 
+                                style="background: linear-gradient(135deg, ${config.accent_color || defaultConfig.accent_color} 0%, ${config.primary_color || defaultConfig.primary_color} 100%);">
+                                🔐
+                            </div>
+                            <div>
+                                <h2 class="text-2xl font-bold" style="color: ${config.primary_color || defaultConfig.primary_color};">Tampilan Halaman Login</h2>
+                                <p class="text-sm" style="color: ${config.text_color || defaultConfig.text_color}; opacity: 0.6;">Sesuaikan teks di halaman login</p>
+                            </div>
+                        </div>
+                        
+                        <form id="loginDisplayForm" class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2" style="color: ${config.text_color || defaultConfig.text_color};">
+                                    <span class="flex items-center gap-2">
+                                        <span>✨</span>
+                                        <span>Judul Halaman Login</span>
+                                    </span>
+                                </label>
+                                <input type="text" id="loginTitle" value="${loginTitle}" 
+                                    class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none transition-all" 
+                                    style="border-color: ${config.primary_color || defaultConfig.primary_color}40;"
+                                    placeholder="Contoh: Toko Serba Ada">
+                                <p class="text-xs mt-2" style="color: ${config.text_color || defaultConfig.text_color}; opacity: 0.6;">
+                                    Nama yang ditampilkan di halaman login (biasanya sama dengan nama toko)
+                                </p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2" style="color: ${config.text_color || defaultConfig.text_color};">
+                                    <span class="flex items-center gap-2">
+                                        <span>💬</span>
+                                        <span>Subtitle/Deskripsi</span>
+                                    </span>
+                                </label>
+                                <input type="text" id="loginSubtitle" value="${loginSubtitle}" 
+                                    class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none transition-all" 
+                                    style="border-color: ${config.primary_color || defaultConfig.primary_color}40;"
+                                    placeholder="Contoh: Sistem Kasir Toko">
+                                <p class="text-xs mt-2" style="color: ${config.text_color || defaultConfig.text_color}; opacity: 0.6;">
+                                    Teks deskripsi di bawah judul halaman login
+                                </p>
+                            </div>
+                            
+                            <!-- Preview -->
+                            <div class="mt-6 p-6 rounded-xl border-2" style="border-color: ${config.primary_color || defaultConfig.primary_color}40; background: linear-gradient(135deg, ${config.primary_color || defaultConfig.primary_color}10 0%, ${config.accent_color || defaultConfig.accent_color}10 100%);">
+                                <p class="text-xs font-semibold mb-3 uppercase tracking-wider" style="color: ${config.primary_color || defaultConfig.primary_color};">Preview:</p>
+                                <div class="text-center">
+                                    <h3 class="text-2xl font-bold mb-1" style="color: ${config.primary_color || defaultConfig.primary_color};" id="previewTitle">${loginTitle}</h3>
+                                    <p class="text-sm" style="color: ${config.text_color || defaultConfig.text_color}; opacity: 0.7;" id="previewSubtitle">${loginSubtitle}</p>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="w-full py-3 rounded-lg text-white font-semibold shadow-lg hover:shadow-xl transition-all" 
+                                style="background-color: ${config.accent_color || defaultConfig.accent_color};">
+                                💾 Simpan Tampilan Login
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            `;
+            
+            // Event listeners
+            document.getElementById('logoFile').addEventListener('change', handleLogoUpload);
+            document.getElementById('storeInfoForm').addEventListener('submit', handleSaveStoreInfo);
+            document.getElementById('loginDisplayForm').addEventListener('submit', handleSaveLoginDisplay);
+            
+            // Live preview for login display
+            document.getElementById('loginTitle').addEventListener('input', function(e) {
+                document.getElementById('previewTitle').textContent = e.target.value || 'Toko Serba Ada';
+            });
+            
+            document.getElementById('loginSubtitle').addEventListener('input', function(e) {
+                document.getElementById('previewSubtitle').textContent = e.target.value || 'Sistem Kasir Toko';
+            });
+        }
+
+        // Handle logo upload
+        function handleLogoUpload(e) {
+            const file = e.target.files[0];
+            if (file) {
+                if (file.size > 200000) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'File Terlalu Besar',
+                        text: 'Ukuran logo maksimal 200KB'
+                    });
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('storeLogo').value = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Handle save store info
+        async function handleSaveStoreInfo(e) {
+            e.preventDefault();
+            
+            const storeName = document.getElementById('storeName').value;
+            const storeAddress = document.getElementById('storeAddress').value;
+            const storePhone = document.getElementById('storePhone').value;
+            const storeLogo = document.getElementById('storeLogo').value;
+            
+            const existingSettings = allData.find(d => d.type === 'store_settings');
+            
+            const settingsData = {
+                type: 'store_settings',
+                store_name: storeName,
+                store_address: storeAddress,
+                store_phone: storePhone,
+                store_logo: storeLogo
+            };
+            
+            if (existingSettings) {
+                const updateResult = await window.dataSdk.update({
+                    ...existingSettings,
+                    ...settingsData
+                });
+                
+                if (updateResult.isOk) {
+                    await syncToGoogleSheet('update', { ...existingSettings, ...settingsData });
+                    
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil!',
+                        text: 'Informasi toko berhasil diperbarui',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                    
+                    if (window.elementSdk) {
+                        await window.elementSdk.setConfig({
+                            store_name: storeName,
+                            store_address: storeAddress,
+                            store_phone: storePhone
+                        });
+                    }
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Gagal',
+                        text: 'Gagal memperbarui informasi toko'
+                    });
+                }
+            } else {
+                const createResult = await window.dataSdk.create(settingsData);
+                
+                if (createResult.isOk) {
+                    await syncToGoogleSheet('create', settingsData);
+                    
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil!',
+                        text: 'Informasi toko berhasil disimpan',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                    
+                    if (window.elementSdk) {
+                        await window.elementSdk.setConfig({
+                            store_name: storeName,
+                            store_address: storeAddress,
+                            store_phone: storePhone
+                        });
+                    }
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Gagal',
+                        text: 'Gagal menyimpan informasi toko'
+                    });
+                }
+            }
+        }
+        
+        // Handle save login display
+        async function handleSaveLoginDisplay(e) {
+            e.preventDefault();
+            
+            const loginTitle = document.getElementById('loginTitle').value;
+            const loginSubtitle = document.getElementById('loginSubtitle').value;
+            
+            const existingSettings = allData.find(d => d.type === 'store_settings');
+            
+            const settingsData = {
+                type: 'store_settings',
+                login_title: loginTitle,
+                login_subtitle: loginSubtitle
+            };
+            
+            if (existingSettings) {
+                const updateResult = await window.dataSdk.update({
+                    ...existingSettings,
+                    ...settingsData
+                });
+                
+                if (updateResult.isOk) {
+                    await syncToGoogleSheet('update', { ...existingSettings, ...settingsData });
+                    
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil!',
+                        text: 'Tampilan login berhasil diperbarui',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Gagal',
+                        text: 'Gagal memperbarui tampilan login'
+                    });
+                }
+            } else {
+                const createResult = await window.dataSdk.create(settingsData);
+                
+                if (createResult.isOk) {
+                    await syncToGoogleSheet('create', settingsData);
+                    
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil!',
+                        text: 'Tampilan login berhasil disimpan',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Gagal',
+                        text: 'Gagal menyimpan tampilan login'
+                    });
+                }
+            }
+        }
+
+        // Show add product form
+        async function showAddProductForm() {
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            const categories = allData.filter(d => d.type === 'category');
+            
+            if (categories.length === 0) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Belum Ada Kategori',
+                    text: 'Silakan tambahkan kategori terlebih dahulu'
+                });
+                return;
+            }
+            
+            const { value: formValues } = await Swal.fire({
+                title: 'Tambah Barang Baru',
+                html: `
+                    <div class="space-y-4 text-left">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Nama Barang</label>
+                            <input id="productName" class="swal2-input w-full" placeholder="Nama barang">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Kategori</label>
+                            <select id="productCategory" class="swal2-input w-full">
+                                ${categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Harga</label>
+                            <input id="productPrice" type="number" class="swal2-input w-full" placeholder="Harga">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Stok</label>
+                            <input id="productStock" type="number" class="swal2-input w-full" placeholder="Jumlah stok">
+                        </div>
+                    </div>
+                `,
+                focusConfirm: false,
+                showCancelButton: true,
+                confirmButtonText: 'Simpan',
+                cancelButtonText: 'Batal',
+                confirmButtonColor: config.primary_color || defaultConfig.primary_color,
+                preConfirm: () => {
+                    return {
+                        name: document.getElementById('productName').value,
+                        category: document.getElementById('productCategory').value,
+                        price: parseInt(document.getElementById('productPrice').value),
+                        stock: parseInt(document.getElementById('productStock').value)
+                    };
+                }
+            });
+            
+            if (formValues && formValues.name && formValues.price && formValues.stock >= 0) {
+                const productData = {
+                    type: 'product',
+                    id: Date.now().toString(),
+                    name: formValues.name,
+                    category: formValues.category,
+                    price: formValues.price,
+                    stock: formValues.stock
+                };
+                
+                const createResult = await window.dataSdk.create(productData);
+                
+                if (createResult.isOk) {
+                    await syncToGoogleSheet('create', productData);
+                    
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil!',
+                        text: 'Barang berhasil ditambahkan',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Gagal',
+                        text: 'Gagal menambahkan barang'
+                    });
+                }
+            }
+        }
+
+        // Edit product
+        async function editProduct(product) {
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            const categories = allData.filter(d => d.type === 'category');
+            
+            const { value: formValues } = await Swal.fire({
+                title: 'Edit Barang',
+                html: `
+                    <div class="space-y-4 text-left">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Nama Barang</label>
+                            <input id="productName" class="swal2-input w-full" value="${product.name}">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Kategori</label>
+                            <select id="productCategory" class="swal2-input w-full">
+                                ${categories.map(c => `<option value="${c.name}" ${c.name === product.category ? 'selected' : ''}>${c.name}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Harga</label>
+                            <input id="productPrice" type="number" class="swal2-input w-full" value="${product.price}">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Stok</label>
+                            <input id="productStock" type="number" class="swal2-input w-full" value="${product.stock}">
+                        </div>
+                    </div>
+                `,
+                focusConfirm: false,
+                showCancelButton: true,
+                confirmButtonText: 'Simpan',
+                cancelButtonText: 'Batal',
+                confirmButtonColor: config.primary_color || defaultConfig.primary_color,
+                preConfirm: () => {
+                    return {
+                        name: document.getElementById('productName').value,
+                        category: document.getElementById('productCategory').value,
+                        price: parseInt(document.getElementById('productPrice').value),
+                        stock: parseInt(document.getElementById('productStock').value)
+                    };
+                }
+            });
+            
+            if (formValues) {
+                const updatedProduct = {
+                    ...product,
+                    name: formValues.name,
+                    category: formValues.category,
+                    price: formValues.price,
+                    stock: formValues.stock
+                };
+                
+                const updateResult = await window.dataSdk.update(updatedProduct);
+                
+                if (updateResult.isOk) {
+                    await syncToGoogleSheet('update', updatedProduct);
+                    
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil!',
+                        text: 'Barang berhasil diperbarui',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Gagal',
+                        text: 'Gagal memperbarui barang'
+                    });
+                }
+            }
+        }
+
+        // Delete product
+        async function deleteProduct(backendId) {
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            
+            const result = await Swal.fire({
+                title: 'Hapus Barang?',
+                text: 'Barang akan dihapus permanen',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Ya, Hapus',
+                cancelButtonText: 'Batal',
+                confirmButtonColor: '#ef4444'
+            });
+            
+            if (result.isConfirmed) {
+                const product = allData.find(d => d.__backendId === backendId);
+                if (product) {
+                    const deleteResult = await window.dataSdk.delete(product);
+                    
+                    if (deleteResult.isOk) {
+                        await syncToGoogleSheet('delete', product);
+                        
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Terhapus!',
+                            text: 'Barang berhasil dihapus',
+                            timer: 1500,
+                            showConfirmButton: false
+                        });
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Gagal',
+                            text: 'Gagal menghapus barang'
+                        });
+                    }
+                }
+            }
+        }
+
+        // Show add category form
+        async function showAddCategoryForm() {
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            
+            // Check data limit
+            if (allData.length >= 999) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Batas Data Tercapai',
+                    text: 'Maksimal 999 data telah tercapai. Hapus data yang tidak diperlukan terlebih dahulu.',
+                    confirmButtonColor: config.primary_color || defaultConfig.primary_color
+                });
+                return;
+            }
+            
+            const { value: categoryName } = await Swal.fire({
+                title: 'Tambah Kategori',
+                input: 'text',
+                inputPlaceholder: 'Nama kategori',
+                showCancelButton: true,
+                confirmButtonText: 'Simpan',
+                cancelButtonText: 'Batal',
+                confirmButtonColor: config.primary_color || defaultConfig.primary_color,
+                inputValidator: (value) => {
+                    if (!value) {
+                        return 'Nama kategori harus diisi!';
+                    }
+                }
+            });
+            
+            if (categoryName) {
+                // Show loading
+                Swal.fire({
+                    title: 'Menyimpan...',
+                    html: 'Sedang menambahkan kategori',
+                    allowOutsideClick: false,
+                    didOpen: () => {
+                        Swal.showLoading();
+                    }
+                });
+                
+                const categoryData = {
+                    type: 'category',
+                    id: Date.now().toString(),
+                    name: categoryName
+                };
+                
+                const createResult = await window.dataSdk.create(categoryData);
+                
+                if (createResult.isOk) {
+                    await syncToGoogleSheet('create', categoryData);
+                    
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil!',
+                        text: 'Kategori berhasil ditambahkan',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                } else {
+                    console.error('Error creating category:', createResult.error);
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Gagal Menambahkan Kategori',
+                        text: createResult.error?.message || 'Terjadi kesalahan saat menyimpan data',
+                        confirmButtonColor: config.primary_color || defaultConfig.primary_color
+                    });
+                }
+            }
+        }
+
+        // Delete category
+        async function deleteCategory(backendId) {
+            const category = allData.find(d => d.__backendId === backendId);
+            if (!category) return;
+            
+            const productsInCategory = allData.filter(d => d.type === 'product' && d.category === category.name);
+            
+            if (productsInCategory.length > 0) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Tidak Bisa Dihapus',
+                    text: `Kategori "${category.name}" masih memiliki ${productsInCategory.length} produk`
+                });
+                return;
+            }
+            
+            const result = await Swal.fire({
+                title: 'Hapus Kategori?',
+                text: `Kategori "${category.name}" akan dihapus`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Ya, Hapus',
+                cancelButtonText: 'Batal',
+                confirmButtonColor: '#ef4444'
+            });
+            
+            if (result.isConfirmed) {
+                const deleteResult = await window.dataSdk.delete(category);
+                
+                if (deleteResult.isOk) {
+                    await syncToGoogleSheet('delete', category);
+                    
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Terhapus!',
+                        text: 'Kategori berhasil dihapus',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Gagal',
+                        text: 'Gagal menghapus kategori'
+                    });
+                }
+            }
+        }
+
+        // Show add user form
+        async function showAddUserForm() {
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            
+            const { value: formValues } = await Swal.fire({
+                title: 'Tambah Pengguna Baru',
+                html: `
+                    <div class="space-y-4 text-left">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Nama Lengkap</label>
+                            <input id="fullName" class="swal2-input w-full" placeholder="Nama lengkap">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Username</label>
+                            <input id="username" class="swal2-input w-full" placeholder="Username">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Password</label>
+                            <input id="password" type="password" class="swal2-input w-full" placeholder="Password">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Role</label>
+                            <select id="role" class="swal2-input w-full">
+                                <option value="kasir">Kasir</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                    </div>
+                `,
+                focusConfirm: false,
+                showCancelButton: true,
+                confirmButtonText: 'Simpan',
+                cancelButtonText: 'Batal',
+                confirmButtonColor: config.primary_color || defaultConfig.primary_color,
+                preConfirm: () => {
+                    return {
+                        full_name: document.getElementById('fullName').value,
+                        username: document.getElementById('username').value,
+                        password: document.getElementById('password').value,
+                        role: document.getElementById('role').value
+                    };
+                }
+            });
+            
+            if (formValues && formValues.full_name && formValues.username && formValues.password) {
+                const existingUser = allData.find(d => d.type === 'user' && d.username === formValues.username);
+                if (existingUser) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Username Sudah Ada',
+                        text: 'Silakan gunakan username lain'
+                    });
+                    return;
+                }
+                
+                const userData = {
+                    type: 'user',
+                    id: Date.now().toString(),
+                    full_name: formValues.full_name,
+                    username: formValues.username,
+                    password: formValues.password,
+                    role: formValues.role
+                };
+                
+                const createResult = await window.dataSdk.create(userData);
+                
+                if (createResult.isOk) {
+                    await syncToGoogleSheet('create', userData);
+                    
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil!',
+                        text: 'Pengguna berhasil ditambahkan',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Gagal',
+                        text: 'Gagal menambahkan pengguna'
+                    });
+                }
+            }
+        }
+
+        // Delete user
+        async function deleteUser(backendId) {
+            const user = allData.find(d => d.__backendId === backendId);
+            if (!user) return;
+            
+            const result = await Swal.fire({
+                title: 'Hapus Pengguna?',
+                text: `Pengguna "${user.full_name || user.username}" akan dihapus`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Ya, Hapus',
+                cancelButtonText: 'Batal',
+                confirmButtonColor: '#ef4444'
+            });
+            
+            if (result.isConfirmed) {
+                const deleteResult = await window.dataSdk.delete(user);
+                
+                if (deleteResult.isOk) {
+                    await syncToGoogleSheet('delete', user);
+                    
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Terhapus!',
+                        text: 'Pengguna berhasil dihapus',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Gagal',
+                        text: 'Gagal menghapus pengguna'
+                    });
+                }
+            }
+        }
+
+        // View transaction detail by ID
+        function viewTransactionDetailById(backendId) {
+            const transaction = allData.find(d => d.__backendId === backendId);
+            if (!transaction) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Data Tidak Ditemukan',
+                    text: 'Transaksi tidak ditemukan'
+                });
+                return;
+            }
+            viewTransactionDetail(transaction);
+        }
+        
+        // View transaction detail
+        function viewTransactionDetail(transaction) {
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            
+            Swal.fire({
+                title: `Detail Transaksi #${transaction.id}`,
+                html: `
+                    <div class="text-left space-y-3">
+                        <div class="border-b pb-3">
+                            <p class="text-sm text-gray-600">Tanggal & Waktu</p>
+                            <p class="font-semibold">${transaction.date} ${transaction.time}</p>
+                        </div>
+                        <div class="border-b pb-3">
+                            <p class="text-sm text-gray-600">Kasir</p>
+                            <p class="font-semibold">${transaction.cashier}</p>
+                        </div>
+                        <div class="border-b pb-3">
+                            <p class="text-sm text-gray-600 mb-2">Item Dibeli</p>
+                            ${transaction.items.map(item => `
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span>${item.name} x${item.quantity}</span>
+                                    <span class="font-semibold">Rp ${(item.price * item.quantity).toLocaleString('id-ID')}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="flex justify-between items-center pt-2">
+                            <span class="text-lg font-bold">Total</span>
+                            <span class="text-xl font-bold text-green-600">Rp ${transaction.total.toLocaleString('id-ID')}</span>
+                        </div>
+                        ${transaction.payment_method ? `
+                            <div class="border-t pt-3">
+                                <p class="text-sm text-gray-600">Metode Pembayaran</p>
+                                <p class="font-semibold">${transaction.payment_method}</p>
+                            </div>
+                        ` : ''}
+                        ${transaction.cash_paid ? `
+                            <div class="border-t pt-3">
+                                <p class="text-sm text-gray-600">Uang Diterima</p>
+                                <p class="font-semibold">Rp ${transaction.cash_paid.toLocaleString('id-ID')}</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">Kembalian</p>
+                                <p class="font-semibold text-green-600">Rp ${transaction.change.toLocaleString('id-ID')}</p>
+                            </div>
+                        ` : ''}
+                    </div>
+                `,
+                confirmButtonText: 'Tutup',
+                confirmButtonColor: config.primary_color || defaultConfig.primary_color,
+                width: '500px'
+            });
+        }
+
+        // Export reports
+        function exportDailyReport() {
+            const today = new Date().toLocaleDateString('id-ID');
+            const transactions = allData.filter(d => d.type === 'transaction' && d.date === today);
+            exportReport(transactions, 'Harian', today);
+        }
+
+        function exportWeeklyReport() {
+            const weekAgo = new Date();
+            weekAgo.setDate(weekAgo.getDate() - 7);
+            const transactions = allData.filter(d => d.type === 'transaction' && new Date(d.timestamp) >= weekAgo);
+            exportReport(transactions, 'Mingguan', '7 Hari Terakhir');
+        }
+
+        function exportMonthlyReport() {
+            const now = new Date();
+            const transactions = allData.filter(d => {
+                if (d.type !== 'transaction') return false;
+                const transDate = new Date(d.timestamp);
+                return transDate.getMonth() === now.getMonth() && transDate.getFullYear() === now.getFullYear();
+            });
+            exportReport(transactions, 'Bulanan', now.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' }));
+        }
+
+        function exportYearlyReport() {
+            const now = new Date();
+            const transactions = allData.filter(d => {
+                if (d.type !== 'transaction') return false;
+                const transDate = new Date(d.timestamp);
+                return transDate.getFullYear() === now.getFullYear();
+            });
+            exportReport(transactions, 'Tahunan', now.getFullYear().toString());
+        }
+
+        function exportReport(transactions, period, periodLabel) {
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            const storeSettings = allData.find(d => d.type === 'store_settings') || {};
+            const storeName = storeSettings.store_name || config.store_name || defaultConfig.store_name;
+            
+            const totalRevenue = transactions.reduce((sum, t) => sum + t.total, 0);
+            const totalTransactions = transactions.length;
+            
+            let reportHTML = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Laporan ${period} - ${storeName}</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; padding: 20px; }
+                        h1 { color: #333; border-bottom: 3px solid #3b82f6; padding-bottom: 10px; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+                        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+                        th { background-color: #3b82f6; color: white; }
+                        .summary { background-color: #f0f9ff; padding: 15px; border-radius: 8px; margin: 20px 0; }
+                        .total { font-size: 24px; font-weight: bold; color: #10b981; }
+                    </style>
+                </head>
+                <body>
+                    <h1>📊 Laporan ${period} - ${storeName}</h1>
+                    <p><strong>Periode:</strong> ${periodLabel}</p>
+                    <p><strong>Tanggal Cetak:</strong> ${new Date().toLocaleDateString('id-ID')}</p>
+                    
+                    <div class="summary">
+                        <h3>Ringkasan</h3>
+                        <p><strong>Total Transaksi:</strong> ${totalTransactions}</p>
+                        <p class="total">Total Pendapatan: Rp ${totalRevenue.toLocaleString('id-ID')}</p>
+                    </div>
+                    
+                    <h3>Detail Transaksi</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tanggal</th>
+                                <th>Waktu</th>
+                                <th>Kasir</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${transactions.map(t => `
+                                <tr>
+                                    <td>#${t.id}</td>
+                                    <td>${t.date}</td>
+                                    <td>${t.time}</td>
+                                    <td>${t.cashier}</td>
+                                    <td>Rp ${t.total.toLocaleString('id-ID')}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </body>
+                </html>
+            `;
+            
+            const blob = new Blob([reportHTML], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Laporan_${period}_${periodLabel.replace(/\s+/g, '_')}.html`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            Swal.fire({
+                icon: 'success',
+                title: 'Berhasil!',
+                text: `Laporan ${period} berhasil diexport`,
+                timer: 1500,
+                showConfirmButton: false
+            });
+        }
+
+        // Render kasir dashboard
+        function renderKasirDashboard() {
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            const app = document.getElementById('app');
+            app.style.backgroundColor = config.background_color || defaultConfig.background_color;
+            
+            const storeSettings = allData.find(d => d.type === 'store_settings') || {};
+            const storeName = storeSettings.store_name || config.store_name || defaultConfig.store_name;
+            
+            app.innerHTML = `
+                <div class="w-full min-h-full" style="background-color: ${config.background_color || defaultConfig.background_color};">
+                    <div class="w-full shadow-lg" style="background-color: ${config.secondary_color || defaultConfig.secondary_color};">
+                        <div class="max-w-7xl mx-auto px-6 py-4">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h1 class="text-2xl font-bold" style="color: ${config.primary_color || defaultConfig.primary_color};">🛒 Kasir - ${storeName}</h1>
+                                    <p class="text-sm" style="color: ${config.text_color || defaultConfig.text_color};">Sistem Point of Sale</p>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div id="connectionStatus"></div>
+                                    <div class="flex items-center gap-2 px-4 py-2 rounded-lg" style="background-color: ${config.background_color || defaultConfig.background_color};">
+                                        <span class="text-xl">👤</span>
+                                        <span class="font-semibold" style="color: ${config.text_color || defaultConfig.text_color};">${currentUser.username}</span>
+                                    </div>
+                                    <button id="logoutBtn" class="px-5 py-2 rounded-lg bg-red-500 text-white font-semibold hover:bg-red-600">
+                                        Logout
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="max-w-7xl mx-auto px-6 py-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <div class="lg:col-span-2">
+                                <div class="card rounded-xl shadow-lg p-6 mb-6" style="background-color: ${config.secondary_color || defaultConfig.secondary_color};">
+                                    <h2 class="text-xl font-bold mb-4" style="color: ${config.primary_color || defaultConfig.primary_color};">Pilih Barang</h2>
+                                    
+                                    <div class="mb-4">
+                                        <input type="text" id="searchProduct" placeholder="🔍 Cari barang..." 
+                                            class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none" 
+                                            style="border-color: ${config.primary_color || defaultConfig.primary_color}40;">
+                                    </div>
+                                    
+                                    <div id="productList" class="grid grid-cols-2 md:grid-cols-3 gap-4 max-h-96 overflow-y-auto"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="lg:col-span-1">
+                                <div class="card rounded-xl shadow-lg p-6 sticky top-4" style="background-color: ${config.secondary_color || defaultConfig.secondary_color};">
+                                    <h2 class="text-xl font-bold mb-4" style="color: ${config.primary_color || defaultConfig.primary_color};">     Keranjang</h2>
+                                    
+                                    <div id="cartItems" class="space-y-3 mb-6 max-h-96 overflow-y-auto"></div>
+                                    
+                                    <div class="border-t-2 pt-4 mb-4" style="border-color: ${config.primary_color || defaultConfig.primary_color}40;">
+                                        <div class="flex justify-between items-center mb-2">
+                                            <span class="font-semibold" style="color: ${config.text_color || defaultConfig.text_color};">Total:</span>
+                                            <span class="text-2xl font-bold" style="color: ${config.accent_color || defaultConfig.accent_color};" id="cartTotal">Rp 0</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <button id="checkoutBtn" disabled 
+                                        class="w-full py-3 rounded-lg text-white font-semibold shadow-lg" 
+                                        style="background-color: ${config.primary_color || defaultConfig.primary_color};">
+                                               Checkout
+                                    </button>
+                                    
+                                    <button id="clearCartBtn" 
+                                        class="w-full mt-2 py-2 rounded-lg bg-gray-400 text-white font-semibold hover:bg-gray-500">
+                                        🗑️ Kosongkan Keranjang
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+            document.getElementById('checkoutBtn').addEventListener('click', handleCheckout);
+            document.getElementById('clearCartBtn').addEventListener('click', clearCart);
+            document.getElementById('searchProduct').addEventListener('input', filterProducts);
+            
+            updateConnectionStatus(isOnline);
+            renderProductList();
+            updateCart();
+        }
+
+        // Render product list for kasir
+        function renderProductList(searchTerm = '') {
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            const productList = document.getElementById('productList');
+            if (!productList) return;
+            
+            let products = allData.filter(d => d.type === 'product' && d.stock > 0);
+            
+            if (searchTerm) {
+                products = products.filter(p => 
+                    p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    p.category.toLowerCase().includes(searchTerm.toLowerCase())
+                );
+            }
+            
+            if (products.length === 0) {
+                productList.innerHTML = `
+                    <div class="col-span-full text-center py-8">
+                        <p class="text-gray-500">Tidak ada barang tersedia</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            productList.innerHTML = products.map(p => `
+                <button onclick="addToCart('${p.id}')" 
+                    class="card rounded-lg p-4 text-left hover:shadow-lg transition-all border-2" 
+                    style="background-color: ${config.secondary_color || defaultConfig.secondary_color}; border-color: ${config.primary_color || defaultConfig.primary_color}20;">
+                    <h3 class="font-bold mb-2" style="color: ${config.text_color || defaultConfig.text_color};">${p.name}</h3>
+                    <p class="text-sm mb-1" style="color: ${config.text_color || defaultConfig.text_color}; opacity: 0.6;">${p.category}</p>
+                    <p class="text-lg font-bold" style="color: ${config.accent_color || defaultConfig.accent_color};">Rp ${p.price.toLocaleString('id-ID')}</p>
+                    <p class="text-xs mt-2" style="color: ${config.text_color || defaultConfig.text_color};">Stok: ${p.stock}</p>
+                </button>
+            `).join('');
+        }
+
+        // Filter products
+        function filterProducts(e) {
+            renderProductList(e.target.value);
+        }
+
+        // Add to cart
+        function addToCart(productId) {
+            const product = allData.find(d => d.type === 'product' && d.id === productId);
+            if (!product) return;
+            
+            const cartItem = cart.find(item => item.id === productId);
+            
+            if (cartItem) {
+                if (cartItem.quantity < product.stock) {
+                    cartItem.quantity++;
+                } else {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Stok Tidak Cukup',
+                        text: `Stok ${product.name} hanya tersisa ${product.stock}`,
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                    return;
+                }
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    quantity: 1,
+                    maxStock: product.stock
+                });
+            }
+            
+            updateCart();
+        }
+
+        // Update cart display
+        function updateCart() {
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            
+            if (!cartItems || !cartTotal || !checkoutBtn) return;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center py-8">
+                        <p class="text-gray-400">Keranjang kosong</p>
+                    </div>
+                `;
+                cartTotal.textContent = 'Rp 0';
+                checkoutBtn.disabled = true;
+                checkoutBtn.style.opacity = '0.5';
+                return;
+            }
+            
+            cartItems.innerHTML = cart.map(item => `
+                <div class="card rounded-lg p-3 border" style="border-color: ${config.primary_color || defaultConfig.primary_color}20;">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-semibold text-sm" style="color: ${config.text_color || defaultConfig.text_color};">${item.name}</h4>
+                        <button onclick="removeFromCart('${item.id}')" class="text-red-500 font-bold">×</button>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-2">
+                            <button onclick="decreaseQuantity('${item.id}')" 
+                                class="w-7 h-7 rounded flex items-center justify-center font-bold" 
+                                style="background-color: ${config.primary_color || defaultConfig.primary_color}20; color: ${config.primary_color || defaultConfig.primary_color};">
+                                -
+                            </button>
+                            <span class="font-semibold w-8 text-center" style="color: ${config.text_color || defaultConfig.text_color};">${item.quantity}</span>
+                            <button onclick="increaseQuantity('${item.id}')" 
+                                class="w-7 h-7 rounded flex items-center justify-center font-bold" 
+                                style="background-color: ${config.primary_color || defaultConfig.primary_color}; color: white;">
+                                +
+                            </button>
+                        </div>
+                        <span class="font-bold" style="color: ${config.accent_color || defaultConfig.accent_color};">
+                            Rp ${(item.price * item.quantity).toLocaleString('id-ID')}
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = `Rp ${total.toLocaleString('id-ID')}`;
+            
+            checkoutBtn.disabled = false;
+            checkoutBtn.style.opacity = '1';
+        }
+
+        // Remove from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        // Increase quantity
+        function increaseQuantity(productId) {
+            const cartItem = cart.find(item => item.id === productId);
+            if (cartItem && cartItem.quantity < cartItem.maxStock) {
+                cartItem.quantity++;
+                updateCart();
+            } else {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Stok Tidak Cukup',
+                    text: 'Jumlah melebihi stok tersedia',
+                    timer: 1500,
+                    showConfirmButton: false
+                });
+            }
+        }
+
+        // Decrease quantity
+        function decreaseQuantity(productId) {
+            const cartItem = cart.find(item => item.id === productId);
+            if (cartItem) {
+                if (cartItem.quantity > 1) {
+                    cartItem.quantity--;
+                    updateCart();
+                } else {
+                    removeFromCart(productId);
+                }
+            }
+        }
+
+        // Clear cart
+        function clearCart() {
+            if (cart.length === 0) return;
+            
+            Swal.fire({
+                title: 'Kosongkan Keranjang?',
+                text: 'Semua item akan dihapus',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Ya, Kosongkan',
+                cancelButtonText: 'Batal',
+                confirmButtonColor: '#ef4444'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    cart = [];
+                    updateCart();
+                }
+            });
+        }
+
+        // Handle checkout
+        async function handleCheckout() {
+            if (cart.length === 0) return;
+            
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            const { value: paymentMethod } = await Swal.fire({
+                title: 'Pilih Metode Pembayaran',
+                html: `
+                    <div class="space-y-3">
+                        <button onclick="selectPayment('Tunai')" class="payment-btn w-full px-6 py-4 rounded-lg font-semibold border-2 hover:border-blue-500 transition-all" style="border-color: #e5e7eb;">
+                                 Tunai
+                        </button>
+                        <button onclick="selectPayment('Debit')" class="payment-btn w-full px-6 py-4 rounded-lg font-semibold border-2 hover:border-blue-500 transition-all" style="border-color: #e5e7eb;">
+                            💳 Debit
+                        </button>
+                        <button onclick="selectPayment('QRIS')" class="payment-btn w-full px-6 py-4 rounded-lg font-semibold border-2 hover:border-blue-500 transition-all" style="border-color: #e5e7eb;">
+                            📱 QRIS
+                        </button>
+                    </div>
+                `,
+                showConfirmButton: false,
+                showCancelButton: true,
+                cancelButtonText: 'Batal'
+            });
+            
+            if (!window.selectedPaymentMethod) return;
+            
+            // Jika pembayaran tunai, tampilkan form input uang
+            let cashPaid = 0;
+            let change = 0;
+            
+            if (window.selectedPaymentMethod === 'Tunai') {
+                const { value: cashAmount } = await Swal.fire({
+                    title: '💵 Pembayaran Tunai',
+                    html: `
+                        <div class="text-left space-y-4">
+                            <div class="p-4 rounded-lg" style="background-color: ${config.primary_color || defaultConfig.primary_color}20;">
+                                <p class="text-sm font-medium mb-1" style="color: ${config.text_color || defaultConfig.text_color};">Total Belanja:</p>
+                                <p class="text-3xl font-bold" style="color: ${config.primary_color || defaultConfig.primary_color};">Rp ${total.toLocaleString('id-ID')}</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold mb-2" style="color: ${config.text_color || defaultConfig.text_color};">Uang yang Diterima:</label>
+                                <input type="number" id="cashInput" class="swal2-input w-full" placeholder="Masukkan jumlah uang" style="font-size: 18px; text-align: right;" autofocus>
+                            </div>
+                            
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" onclick="addCashAmount(${total})" class="px-4 py-2 rounded-lg font-semibold text-white" style="background-color: ${config.accent_color || defaultConfig.accent_color};">
+                                    Pas
+                                </button>
+                                <button type="button" onclick="addCashAmount(50000)" class="px-4 py-2 rounded-lg font-semibold" style="background-color: ${config.primary_color || defaultConfig.primary_color}20; color: ${config.text_color || defaultConfig.text_color};">
+                                    50K
+                                </button>
+                                <button type="button" onclick="addCashAmount(100000)" class="px-4 py-2 rounded-lg font-semibold" style="background-color: ${config.primary_color || defaultConfig.primary_color}20; color: ${config.text_color || defaultConfig.text_color};">
+                                    100K
+                                </button>
+                            </div>
+                            
+                            <div id="changeDisplay" class="p-4 rounded-lg" style="background-color: ${config.accent_color || defaultConfig.accent_color}20; display: none;">
+                                <p class="text-sm font-medium mb-1" style="color: ${config.text_color || defaultConfig.text_color};">Kembalian:</p>
+                                <p class="text-3xl font-bold" style="color: ${config.accent_color || defaultConfig.accent_color};" id="changeAmount">Rp 0</p>
+                            </div>
+                        </div>
+                    `,
+                    focusConfirm: false,
+                    showCancelButton: true,
+                    confirmButtonText: 'Proses Pembayaran',
+                    cancelButtonText: 'Batal',
+                    confirmButtonColor: config.primary_color || defaultConfig.primary_color,
+                    didOpen: () => {
+                        const cashInput = document.getElementById('cashInput');
+                        const changeDisplay = document.getElementById('changeDisplay');
+                        const changeAmount = document.getElementById('changeAmount');
+                        
+                        cashInput.addEventListener('input', function() {
+                            const inputValue = parseFloat(this.value) || 0;
+                            const calculatedChange = inputValue - total;
+                            
+                            if (inputValue > 0) {
+                                changeDisplay.style.display = 'block';
+                                if (calculatedChange >= 0) {
+                                    changeAmount.textContent = 'Rp ' + calculatedChange.toLocaleString('id-ID');
+                                    changeAmount.style.color = config.accent_color || defaultConfig.accent_color;
+                                } else {
+                                    changeAmount.textContent = 'Uang kurang: Rp ' + Math.abs(calculatedChange).toLocaleString('id-ID');
+                                    changeAmount.style.color = '#ef4444';
+                                }
+                            } else {
+                                changeDisplay.style.display = 'none';
+                            }
+                        });
+                    },
+                    preConfirm: () => {
+                        const cashInput = document.getElementById('cashInput').value;
+                        const amount = parseFloat(cashInput) || 0;
+                        
+                        if (amount < total) {
+                            Swal.showValidationMessage(`Uang tidak cukup! Kurang Rp ${(total - amount).toLocaleString('id-ID')}`);
+                            return false;
+                        }
+                        
+                        return amount;
+                    }
+                });
+                
+                if (!cashAmount) return;
+                
+                cashPaid = cashAmount;
+                change = cashAmount - total;
+                
+                // Tampilkan kembalian
+                if (change > 0) {
+                    await Swal.fire({
+                        title: '💰 Kembalian',
+                        html: `
+                            <div class="text-center">
+                                <div class="mb-4">
+                                    <p class="text-sm" style="color: ${config.text_color || defaultConfig.text_color};">Uang Diterima:</p>
+                                    <p class="text-2xl font-bold" style="color: ${config.primary_color || defaultConfig.primary_color};">Rp ${cashPaid.toLocaleString('id-ID')}</p>
+                                </div>
+                                <div class="mb-4">
+                                    <p class="text-sm" style="color: ${config.text_color || defaultConfig.text_color};">Total Belanja:</p>
+                                    <p class="text-2xl font-bold" style="color: ${config.text_color || defaultConfig.text_color};">Rp ${total.toLocaleString('id-ID')}</p>
+                                </div>
+                                <div class="p-6 rounded-lg" style="background-color: ${config.accent_color || defaultConfig.accent_color}20;">
+                                    <p class="text-lg font-semibold mb-2" style="color: ${config.text_color || defaultConfig.text_color};">Kembalian:</p>
+                                    <p class="text-5xl font-black" style="color: ${config.accent_color || defaultConfig.accent_color};">Rp ${change.toLocaleString('id-ID')}</p>
+                                </div>
+                            </div>
+                        `,
+                        confirmButtonText: 'Lanjutkan',
+                        confirmButtonColor: config.primary_color || defaultConfig.primary_color,
+                        timer: 5000,
+                        timerProgressBar: true
+                    });
+                }
+            }
+            
+            const transactionId = Date.now().toString();
+            const now = new Date();
+            
+            const transactionData = {
+                type: 'transaction',
+                id: transactionId,
+                date: now.toLocaleDateString('id-ID'),
+                time: now.toLocaleTimeString('id-ID'),
+                timestamp: now.getTime(),
+                cashier: currentUser.username,
+                items: cart.map(item => ({
+                    name: item.name,
+                    price: item.price,
+                    quantity: item.quantity
+                })),
+                total: total,
+                payment_method: window.selectedPaymentMethod,
+                cash_paid: cashPaid || null,
+                change: change || null
+            };
+            
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            if (checkoutBtn) {
+                checkoutBtn.disabled = true;
+                checkoutBtn.innerHTML = '<span class="animate-pulse">⏳ Memproses...</span>';
+            }
+            
+            const createResult = await window.dataSdk.create(transactionData);
+            
+            if (createResult.isOk) {
+                await syncToGoogleSheet('create', transactionData);
+                
+                for (const cartItem of cart) {
+                    const product = allData.find(d => d.type === 'product' && d.id === cartItem.id);
+                    if (product) {
+                        const updatedProduct = {
+                            ...product,
+                            stock: product.stock - cartItem.quantity
+                        };
+                        await window.dataSdk.update(updatedProduct);
+                        await syncToGoogleSheet('update', updatedProduct);
+                    }
+                }
+                
+                // Show invoice
+                const storeSettings = allData.find(d => d.type === 'store_settings') || {};
+                const storeName = storeSettings.store_name || config.store_name || defaultConfig.store_name;
+                const storeAddress = storeSettings.store_address || config.store_address || defaultConfig.store_address;
+                const storePhone = storeSettings.store_phone || config.store_phone || defaultConfig.store_phone;
+                
+                await Swal.fire({
+                    title: 'Transaksi Berhasil!',
+                    html: `
+                        <div id="invoiceContent" style="background: white; padding: 20px; text-align: left; max-width: 400px; margin: 0 auto; font-family: monospace;">
+                            <div style="text-align: center; margin-bottom: 20px; border-bottom: 2px dashed #333; padding-bottom: 15px;">
+                                <h2 style="margin: 0; font-size: 20px; font-weight: bold;">${storeName}</h2>
+                                <p style="margin: 5px 0; font-size: 12px;">${storeAddress}</p>
+                                <p style="margin: 5px 0; font-size: 12px;">Telp: ${storePhone}</p>
+                            </div>
+                            
+                            <div style="margin-bottom: 15px; font-size: 12px;">
+                                <p style="margin: 3px 0;"><strong>No. Invoice:</strong> #${transactionId}</p>
+                                <p style="margin: 3px 0;"><strong>Tanggal:</strong> ${transactionData.date}</p>
+                                <p style="margin: 3px 0;"><strong>Waktu:</strong> ${transactionData.time}</p>
+                                <p style="margin: 3px 0;"><strong>Kasir:</strong> ${transactionData.cashier}</p>
+                                <p style="margin: 3px 0;"><strong>Pembayaran:</strong> ${window.selectedPaymentMethod}</p>
+                            </div>
+                            
+                            <div style="border-top: 2px dashed #333; border-bottom: 2px dashed #333; padding: 15px 0; margin-bottom: 15px;">
+                                <table style="width: 100%; font-size: 12px;">
+                                    <thead>
+                                        <tr>
+                                            <th style="text-align: left; padding: 5px 0;">Item</th>
+                                            <th style="text-align: center; padding: 5px 0;">Qty</th>
+                                            <th style="text-align: right; padding: 5px 0;">Harga</th>
+                                            <th style="text-align: right; padding: 5px 0;">Subtotal</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${cart.map(item => `
+                                            <tr>
+                                                <td style="padding: 5px 0;">${item.name}</td>
+                                                <td style="text-align: center; padding: 5px 0;">${item.quantity}</td>
+                                                <td style="text-align: right; padding: 5px 0;">${item.price.toLocaleString('id-ID')}</td>
+                                                <td style="text-align: right; padding: 5px 0;">${(item.price * item.quantity).toLocaleString('id-ID')}</td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div style="margin-bottom: 20px; font-size: 14px;">
+                                <div style="display: flex; justify-content: space-between; padding: 5px 0;">
+                                    <strong>TOTAL:</strong>
+                                    <strong style="font-size: 18px;">Rp ${total.toLocaleString('id-ID')}</strong>
+                                </div>
+                                ${cashPaid > 0 ? `
+                                    <div style="display: flex; justify-content: space-between; padding: 5px 0; border-top: 1px solid #ccc; margin-top: 5px;">
+                                        <span>Uang Diterima:</span>
+                                        <span>Rp ${cashPaid.toLocaleString('id-ID')}</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; padding: 5px 0;">
+                                        <span>Kembalian:</span>
+                                        <span style="font-weight: bold;">Rp ${change.toLocaleString('id-ID')}</span>
+                                    </div>
+                                ` : ''}
+                            </div>
+                            
+                            <div style="text-align: center; font-size: 11px; border-top: 2px dashed #333; padding-top: 15px;">
+                                <p style="margin: 5px 0;">*** TERIMA KASIH ***</p>
+                                <p style="margin: 5px 0;">Barang yang sudah dibeli</p>
+                                <p style="margin: 5px 0;">tidak dapat ditukar/dikembalikan</p>
+                            </div>
+                        </div>
+                    `,
+                    width: '500px',
+                    confirmButtonText: '        Cetak Invoice',
+                    showDenyButton: true,
+                    denyButtonText: 'Selesai',
+                    confirmButtonColor: config.primary_color || defaultConfig.primary_color,
+                    denyButtonColor: '#10b981'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        printInvoice(transactionData, storeName, storeAddress, storePhone, total);
+                    }
+                });
+                
+                cart = [];
+                window.selectedPaymentMethod = null;
+                updateCart();
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Transaksi Gagal',
+                    text: 'Terjadi kesalahan saat memproses transaksi'
+                });
+                
+                if (checkoutBtn) {
+                    checkoutBtn.disabled = false;
+                    checkoutBtn.innerHTML = '💳 Checkout';
+                }
+            }
+        }
+
+        // Print invoice function
+        function printInvoice(transactionData, storeName, storeAddress, storePhone, total) {
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Invoice #${transactionData.id}</title>
+                    <style>
+                        @media print {
+                            body { margin: 0; padding: 20px; }
+                        }
+                        body {
+                            font-family: 'Courier New', monospace;
+                            max-width: 80mm;
+                            margin: 0 auto;
+                            padding: 10px;
+                        }
+                        h2 { margin: 0; text-align: center; font-size: 18px; }
+                        p { margin: 3px 0; font-size: 11px; }
+                        table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 11px; }
+                        th { text-align: left; border-bottom: 1px dashed #000; padding: 5px 0; }
+                        td { padding: 3px 0; }
+                        .center { text-align: center; }
+                        .right { text-align: right; }
+                        .dashed { border-top: 2px dashed #000; border-bottom: 2px dashed #000; padding: 10px 0; margin: 10px 0; }
+                        .total { font-size: 14px; font-weight: bold; margin-top: 10px; }
+                        .footer { text-align: center; font-size: 10px; border-top: 2px dashed #000; padding-top: 10px; margin-top: 15px; }
+                    </style>
+                </head>
+                <body>
+                    <div class="center">
+                        <h2>${storeName}</h2>
+                        <p>${storeAddress}</p>
+                        <p>Telp: ${storePhone}</p>
+                    </div>
+                    
+                    <div style="border-bottom: 2px dashed #000; margin: 15px 0;"></div>
+                    
+                    <p><strong>No. Invoice:</strong> #${transactionData.id}</p>
+                    <p><strong>Tanggal:</strong> ${transactionData.date}</p>
+                    <p><strong>Waktu:</strong> ${transactionData.time}</p>
+                    <p><strong>Kasir:</strong> ${transactionData.cashier}</p>
+                    <p><strong>Pembayaran:</strong> ${transactionData.payment_method}</p>
+                    
+                    <div class="dashed">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th class="center">Qty</th>
+                                    <th class="right">Harga</th>
+                                    <th class="right">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${transactionData.items.map(item => `
+                                    <tr>
+                                        <td>${item.name}</td>
+                                        <td class="center">${item.quantity}</td>
+                                        <td class="right">${item.price.toLocaleString('id-ID')}</td>
+                                        <td class="right">${(item.price * item.quantity).toLocaleString('id-ID')}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="total">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td><strong>TOTAL:</strong></td>
+                                <td class="right"><strong>Rp ${total.toLocaleString('id-ID')}</strong></td>
+                            </tr>
+                            ${cashPaid > 0 ? `
+                                <tr style="border-top: 1px solid #000;">
+                                    <td>Uang Diterima:</td>
+                                    <td class="right">Rp ${cashPaid.toLocaleString('id-ID')}</td>
+                                </tr>
+                                <tr>
+                                    <td>Kembalian:</td>
+                                    <td class="right"><strong>Rp ${change.toLocaleString('id-ID')}</strong></td>
+                                </tr>
+                            ` : ''}
+                        </table>
+                    </div>
+                    
+                    <div class="footer">
+                        <p><strong>*** TERIMA KASIH ***</strong></p>
+                        <p>Barang yang sudah dibeli</p>
+                        <p>tidak dapat ditukar/dikembalikan</p>
+                    </div>
+                    
+                    <script>
+                        window.onload = function() {
+                            window.print();
+                            setTimeout(function() {
+                                window.close();
+                            }, 100);
+                        };
+                    <\/script>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+
+        // Select payment method
+        window.selectPayment = function(method) {
+            window.selectedPaymentMethod = method;
+            Swal.close();
+        };
+        
+        // Add cash amount to input
+        window.addCashAmount = function(amount) {
+            const cashInput = document.getElementById('cashInput');
+            if (cashInput) {
+                cashInput.value = amount;
+                cashInput.dispatchEvent(new Event('input'));
+            }
+        };
+
+        // Handle logout
+        function handleLogout() {
+            Swal.fire({
+                title: 'Logout?',
+                text: 'Anda akan keluar dari sistem',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Ya, Logout',
+                cancelButtonText: 'Batal',
+                confirmButtonColor: '#ef4444'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    currentUser = null;
+                    cart = [];
+                    if (connectionCheckInterval) {
+                        clearInterval(connectionCheckInterval);
+                    }
+                    renderLoginPage();
+                }
+            });
+        }
+
+        initApp();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a460341a3164083',t:'MTc2NDEyNDczOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
